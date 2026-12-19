@@ -3,6 +3,8 @@
 ![Status: work in progress](https://img.shields.io/badge/status-work%20in%20progress-orange)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
+**Live at [mylastlineofcode.vercel.app](https://mylastlineofcode.vercel.app)**
+
 > _"My hands have retired. So has my `reduce`."_
 
 Share **when, where and what** was the last line of code you wrote by hand, before AI took over the keyboard.
@@ -47,6 +49,15 @@ Not a single line in this repository was written by hand. Yes, we see the irony.
 | tests         | `pnpm test`          | run the tests                          |
 | test/coverage | `pnpm test:coverage` | run the tests with the coverage gate   |
 | build         | `pnpm build`         | production build                       |
+
+## Deploy
+
+The app is deployed to [Vercel](https://vercel.com/) by GitHub Actions, never by Vercel's Git integration (disabled in [vercel.json](vercel.json)). Both deploys only run after CI (lint, format, typecheck, tests and build) passes.
+
+| Workflow                                               | Trigger                           | Result                                  |
+| ------------------------------------------------------ | --------------------------------- | --------------------------------------- |
+| [pull_request.yml](.github/workflows/pull_request.yml) | pull request from this repository | preview deploy, URL commented on the PR |
+| [deploy.yml](.github/workflows/deploy.yml)             | push to `main`                    | production deploy                       |
 
 ## Contributing
 
