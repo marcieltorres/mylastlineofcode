@@ -43,6 +43,7 @@ CI (`.github/workflows/ci.yml`, reused by the other workflows) runs lint, format
 
 - Deploys run only through GitHub Actions: `pull_request.yml` (preview, PRs from this repository) and `deploy.yml` (production, push to `main`). Both depend on CI passing.
 - Vercel's Git integration is disabled in `vercel.json`. Do not re-enable it.
+- The Vercel CLI is not a project dependency: deploy jobs run it with `pnpm dlx vercel@<version>`, pinned in `VERCEL_CLI_VERSION` in each deploy workflow. To update it, change that value in both `pull_request.yml` and `deploy.yml`. Maintainers can use the same `pnpm dlx vercel@<version>` locally (e.g. `link`, `env`).
 - Do not deploy manually or run the Vercel CLI with a personal token on behalf of the project.
 - Vercel secrets live in the `preview` and `production` GitHub environments, never in repository-level secrets. Never use `pull_request_target`.
 
