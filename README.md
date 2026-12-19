@@ -33,8 +33,6 @@ Not a single line in this repository was written by hand. Yes, we see the irony.
 - [ESLint](https://eslint.org/) + [Prettier](https://prettier.io/)
 - [Vercel](https://vercel.com/) for hosting
 
-Coming next: [Supabase](https://supabase.com/) (Postgres + GitHub OAuth), [Shiki](https://shiki.style/) and dynamic OG images.
-
 ## How to install, run and test
 
 | Command       | Script               | Description                            |
