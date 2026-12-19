@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 
 import { CodeLine } from "@/components/site/code-line";
 import { FarewellCard } from "@/components/site/farewell-card";
+import { scrollRowClass } from "@/components/site/scroll-row";
 import { Button } from "@/components/ui/button";
 import {
   editors,
@@ -25,11 +26,13 @@ type Choices = Record<FarewellField, string>;
 
 const initialState: FarewellActionState = {};
 
+const formId = "farewell-form";
+
 const focusRing =
   "has-focus-visible:border-ring has-focus-visible:ring-3 has-focus-visible:ring-ring/50";
 
 const chipClass = cn(
-  "inline-flex cursor-pointer items-center rounded-lg border px-3 py-1.5 text-sm transition-colors hover:bg-muted has-checked:border-primary has-checked:bg-primary/10 has-checked:font-medium has-checked:text-foreground has-checked:ring-1 has-checked:ring-primary",
+  "inline-flex cursor-pointer items-center rounded-lg border px-3 py-2.5 text-sm sm:py-1.5 transition-colors hover:bg-muted has-checked:border-primary has-checked:bg-primary/10 has-checked:font-medium has-checked:text-foreground has-checked:ring-1 has-checked:ring-primary",
   focusRing,
 );
 
@@ -118,8 +121,8 @@ export function FarewellForm({ login, initial, currentYear }: FarewellFormProps)
   }
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_20rem]">
-      <form action={formAction} className="flex flex-col gap-8">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-x-10">
+      <form id={formId} action={formAction} className="flex flex-col gap-8">
         <div className="flex flex-col gap-2 text-sm text-muted-foreground">
           <p>{farewellForm.comingSoon}</p>
           <p>{farewellForm.disclaimer}</p>
@@ -130,11 +133,7 @@ export function FarewellForm({ login, initial, currentYear }: FarewellFormProps)
           className="flex flex-col gap-3"
         >
           <legend className="mb-3 font-heading font-bold">{farewellForm.line.legend}</legend>
-          <div
-            role="group"
-            aria-label={farewellForm.line.filterLabel}
-            className="flex flex-wrap gap-2"
-          >
+          <div role="group" aria-label={farewellForm.line.filterLabel} className={scrollRowClass}>
             {[null, ...languages].map((option) => (
               <Button
                 key={option ?? "all"}
@@ -148,7 +147,7 @@ export function FarewellForm({ login, initial, currentYear }: FarewellFormProps)
               </Button>
             ))}
           </div>
-          <ul className="grid gap-2 sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {lines.map((line) => (
               <li key={line.id} hidden={language !== null && line.language !== language}>
                 <label className={lineChoiceClass}>
@@ -180,7 +179,7 @@ export function FarewellForm({ login, initial, currentYear }: FarewellFormProps)
             onChange={(event) => choose("year")(event.target.value)}
             aria-invalid={errors.year ? true : undefined}
             aria-describedby={errors.year ? errorId("year") : undefined}
-            className="h-9 w-fit rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive"
+            className="h-10 w-fit rounded-lg border border-input bg-background px-2.5 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive sm:h-9 sm:text-sm"
           >
             <option value="">{farewellForm.year.placeholder}</option>
             {years.map((year) => (
@@ -224,26 +223,35 @@ export function FarewellForm({ login, initial, currentYear }: FarewellFormProps)
           error={errors.reasonId}
           onChange={choose("reasonId")}
         />
-
-        {state.message && (
-          <p role="alert" className="text-sm text-destructive">
-            {state.message}
-          </p>
-        )}
-        <Button type="submit" size="lg" disabled={pending} className="w-fit">
-          {pending ? farewellForm.submitting : farewellForm.submit}
-        </Button>
       </form>
 
+      {/* On small screens the preview sits between the fields and the submit button, as a last check. */}
       <section
         aria-labelledby="farewell-preview"
-        className="flex flex-col gap-3 lg:sticky lg:top-20 lg:self-start"
+        className="flex flex-col gap-3 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start"
       >
         <h2 id="farewell-preview" className="font-heading font-bold">
           {farewellForm.preview.title}
         </h2>
         <FarewellCard farewell={preview} />
       </section>
+
+      <div className="flex flex-col gap-3 lg:col-start-1">
+        {state.message && (
+          <p role="alert" className="text-sm text-destructive">
+            {state.message}
+          </p>
+        )}
+        <Button
+          type="submit"
+          form={formId}
+          size="lg"
+          disabled={pending}
+          className="w-full sm:w-fit"
+        >
+          {pending ? farewellForm.submitting : farewellForm.submit}
+        </Button>
+      </div>
     </div>
   );
 }

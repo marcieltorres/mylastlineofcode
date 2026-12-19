@@ -16,7 +16,7 @@ export function FarewellCard({ farewell }: { farewell: Farewell }) {
   return (
     <Card className="h-full">
       <CardHeader>
-        <CardTitle className="font-mono">{farewell.handle}</CardTitle>
+        <CardTitle className="min-w-0 font-mono wrap-anywhere">{farewell.handle}</CardTitle>
         <CardDescription>
           {farewell.when} · {farewell.where}
         </CardDescription>

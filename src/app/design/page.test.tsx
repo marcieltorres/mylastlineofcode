@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import DesignPage from "./page";
@@ -12,10 +12,12 @@ describe("DesignPage", () => {
       "Syntax",
       "Typography",
       "Buttons",
+      "Button sizes",
       "Badges",
       "Avatar",
       "Dropdown menu",
       "Alert dialog",
+      "Sheet",
       "Card",
     ]) {
       expect(screen.getByRole("heading", { level: 2, name: section })).toBeInTheDocument();
@@ -68,5 +70,18 @@ describe("DesignPage", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Retire it" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Keep it" }));
+  });
+
+  it("opens and closes the example sheet", async () => {
+    render(<DesignPage />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Open sheet" }));
+
+    const dialog = await screen.findByRole("dialog", { name: "The side panel" });
+    expect(dialog).toHaveTextContent("Used by the mobile menu in the header.");
+    expect(screen.getByRole("button", { name: "Close sheet" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Back to the editor" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 });

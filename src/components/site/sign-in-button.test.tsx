@@ -94,4 +94,18 @@ describe("SignInButton", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(auth.signInError);
     expect(mocks.refresh).not.toHaveBeenCalled();
   });
+
+  it("shows a short label on small screens in compact mode, keeping the full accessible name", async () => {
+    mocks.social.mockResolvedValue({ data: null, error: { status: 500 } });
+    render(<SignInButton compact github devLogin />);
+
+    const button = screen.getByRole("button", { name: auth.signIn });
+    expect(button).toHaveTextContent(auth.signInShort);
+    expect(screen.getByText(auth.signInShort)).toHaveClass("sm:hidden");
+    expect(screen.getByRole("button", { name: auth.signInDev })).toHaveClass("hidden");
+
+    fireEvent.click(button);
+
+    expect(await screen.findByRole("alert")).toHaveClass("absolute");
+  });
 });

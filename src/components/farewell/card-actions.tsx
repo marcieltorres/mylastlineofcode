@@ -10,7 +10,7 @@ import { RemoveFarewellForm } from "./remove-farewell-form";
 
 function WriteYours() {
   return (
-    <Link href="/farewell" className={buttonVariants({ size: "lg", className: "w-fit" })}>
+    <Link href="/farewell" className={buttonVariants({ size: "lg", className: "w-full sm:w-fit" })}>
       {farewellPage.writeYours}
       <ArrowRight />
     </Link>

@@ -16,6 +16,16 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import {
   Card,
   CardAction,
   CardContent,
@@ -72,7 +82,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default function DesignPage() {
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-col gap-12 px-6 py-16">
+    <main className="mx-auto flex w-full max-w-4xl flex-col gap-12 px-4 py-12 sm:px-6 sm:py-16">
       <header className="flex flex-col gap-2">
         <h1 className="font-heading text-3xl font-bold">Design system</h1>
         <p className="text-muted-foreground">
@@ -115,6 +125,20 @@ export default function DesignPage() {
           {buttonVariants.map((variant) => (
             <Button key={variant} variant={variant}>
               {variant}
+            </Button>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Button sizes">
+        <p className="text-sm text-muted-foreground">
+          Below the sm breakpoint every size grows (default 40px, sm 36px, lg 44px, icon 40px) so
+          fingers can hit it. From sm up they keep the compact desktop density.
+        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          {(["sm", "default", "lg"] as const).map((size) => (
+            <Button key={size} variant="outline" size={size}>
+              size {size}
             </Button>
           ))}
         </div>
@@ -180,6 +204,21 @@ export default function DesignPage() {
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
+      </Section>
+
+      <Section title="Sheet">
+        <Sheet>
+          <SheetTrigger render={<Button variant="outline" />}>Open sheet</SheetTrigger>
+          <SheetContent closeLabel="Close sheet">
+            <SheetHeader>
+              <SheetTitle>The side panel</SheetTitle>
+              <SheetDescription>Used by the mobile menu in the header.</SheetDescription>
+            </SheetHeader>
+            <SheetFooter>
+              <SheetClose render={<Button variant="outline" />}>Back to the editor</SheetClose>
+            </SheetFooter>
+          </SheetContent>
+        </Sheet>
       </Section>
 
       <Section title="Card">
