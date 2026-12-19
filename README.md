@@ -3,6 +3,8 @@
 ![Status: work in progress](https://img.shields.io/badge/status-work%20in%20progress-orange)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
+**Live at [mylastlineofcode.vercel.app](https://mylastlineofcode.vercel.app)**
+
 > _"My hands have retired. So has my `reduce`."_
 
 Share **when, where and what** was the last line of code you wrote by hand, before AI took over the keyboard.
