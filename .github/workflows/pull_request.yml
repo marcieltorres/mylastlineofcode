@@ -11,12 +11,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  lint_test_build:
-    name: Lint, test and build
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+
+  preview:
+    name: Deploy preview
+    needs: ci
+    # Secrets are not available to forks or Dependabot, so only deploy PRs from this repository.
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    environment:
+      name: preview
+      url: ${{ steps.deploy.outputs.url }}
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      GIT_BRANCH: ${{ github.head_ref }}
     steps:
       - name: Check out repository code
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v6
@@ -30,17 +50,24 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint
-        run: pnpm lint
-
-      - name: Format check
-        run: pnpm format:check
-
-      - name: Typecheck
-        run: pnpm typecheck
-
-      - name: Tests
-        run: pnpm test:coverage
+      - name: Pull Vercel environment
+        run: pnpm exec vercel pull --yes --environment=preview --git-branch="$GIT_BRANCH" --token="$VERCEL_TOKEN"
 
       - name: Build
-        run: pnpm build
+        run: pnpm exec vercel build --token="$VERCEL_TOKEN"
+
+      - name: Deploy
+        id: deploy
+        run: |
+          url=$(pnpm exec vercel deploy --prebuilt --meta githubCommitRef="$GIT_BRANCH" --token="$VERCEL_TOKEN")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Comment preview URL
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          body="Preview deployed: $PREVIEW_URL (commit \`${COMMIT_SHA:0:7}\`)"
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none --body "$body"

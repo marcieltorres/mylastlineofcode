@@ -48,6 +48,23 @@ Not a single line in this repository was written by hand. Yes, we see the irony.
 | test/coverage | `pnpm test:coverage` | run the tests with the coverage gate   |
 | build         | `pnpm build`         | production build                       |
 
+## Deploy
+
+The app is deployed to [Vercel](https://vercel.com/) by GitHub Actions, never by Vercel's Git integration (disabled in [vercel.json](vercel.json)). Both deploys only run after CI (lint, format, typecheck, tests and build) passes.
+
+| Workflow                                               | Trigger                           | Result                                  |
+| ------------------------------------------------------ | --------------------------------- | --------------------------------------- |
+| [pull_request.yml](.github/workflows/pull_request.yml) | pull request from this repository | preview deploy, URL commented on the PR |
+| [production.yml](.github/workflows/production.yml)     | push to `main`                    | production deploy                       |
+
+Required secrets, set in the `preview` and `production` GitHub environments (`production` only accepts deploys from `main`):
+
+| Secret              | Description                                             |
+| ------------------- | ------------------------------------------------------- |
+| `VERCEL_TOKEN`      | Vercel access token                                     |
+| `VERCEL_ORG_ID`     | `orgId` from `.vercel/project.json` (`vercel link`)     |
+| `VERCEL_PROJECT_ID` | `projectId` from `.vercel/project.json` (`vercel link`) |
+
 ## Contributing
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): manifesto and coding style

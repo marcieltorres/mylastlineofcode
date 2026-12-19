@@ -37,7 +37,14 @@ pnpm test            # Vitest (use `pnpm test:coverage` for the coverage gate)
 pnpm build           # production build
 ```
 
-CI (`.github/workflows/pull_request.yml`) runs lint, format check, typecheck, tests with coverage and build on every pull request. Run the same commands before pushing.
+CI (`.github/workflows/ci.yml`, reused by the other workflows) runs lint, format check, typecheck, tests with coverage and build. Run the same commands before pushing.
+
+## Deploy
+
+- Deploys run only through GitHub Actions: `pull_request.yml` (preview, PRs from this repository) and `production.yml` (push to `main`). Both depend on CI passing.
+- Vercel's Git integration is disabled in `vercel.json`. Do not re-enable it.
+- Do not deploy manually or run the Vercel CLI with a personal token on behalf of the project.
+- Vercel secrets live in the `preview` and `production` GitHub environments, never in repository-level secrets. Never use `pull_request_target`.
 
 ## Coding Standards
 
@@ -49,7 +56,7 @@ CI (`.github/workflows/pull_request.yml`) runs lint, format check, typecheck, te
 
 ## Security Guardrails
 
-- Do not commit real secrets, tokens, credentials, private keys, or `.env` values.
+- Do not commit real secrets, tokens, credentials, private keys, or `.env` files (`.env.local`, `.vercel/` are ignored; only an `.env.example` without values may be committed).
 - User-generated content (code lines, notes) must be treated as untrusted input: validate and escape it.
 - Collect as little personal data as possible (city at most for location, never addresses).
 
