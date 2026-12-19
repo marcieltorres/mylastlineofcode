@@ -1,5 +1,8 @@
 # MyLastLineOfCode
 
+![Status: work in progress](https://img.shields.io/badge/status-work%20in%20progress-orange)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+
 > *"My hands have retired. So has my `reduce`."*
 
 Share **when, where and what** was the last line of code you wrote by hand, before AI took over the keyboard.
@@ -8,9 +11,11 @@ MyLastLineOfCode is a tongue-in-cheek farewell wall: every dev creates a **farew
 
 #MyLastLineOfCode
 
-## Status
+## Disclaimer
 
-**Work in progress.** This repository currently holds only the base configuration and docs. The application (Next.js + Supabase) is coming next.
+This is a **satire / humor project**. It is not a statement against AI, nor a serious claim that developers have stopped writing code. It is a nostalgic, self-ironic joke about the transition to AI-assisted programming, made by developers, for developers.
+
+Any example cards shown on the site are fictional. They do not represent or quote real people.
 
 ## Planned stack
 
