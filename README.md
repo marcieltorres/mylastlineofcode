@@ -55,7 +55,7 @@ The app is deployed to [Vercel](https://vercel.com/) by GitHub Actions, never by
 | Workflow                                               | Trigger                           | Result                                  |
 | ------------------------------------------------------ | --------------------------------- | --------------------------------------- |
 | [pull_request.yml](.github/workflows/pull_request.yml) | pull request from this repository | preview deploy, URL commented on the PR |
-| [production.yml](.github/workflows/production.yml)     | push to `main`                    | production deploy                       |
+| [deploy.yml](.github/workflows/deploy.yml)             | push to `main`                    | production deploy                       |
 
 Required secrets, set in the `preview` and `production` GitHub environments (`production` only accepts deploys from `main`):
 

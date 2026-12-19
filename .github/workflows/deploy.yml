@@ -1,4 +1,4 @@
-name: production
+name: deploy
 
 on:
   push:
