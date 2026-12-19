@@ -1,5 +1,17 @@
 import type { Metadata } from "next";
 
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,6 +30,7 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuLinkItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -139,10 +152,34 @@ export default function DesignPage() {
               <DropdownMenuLabel>@regex_reluctant</DropdownMenuLabel>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
+            <DropdownMenuLinkItem href="#">Visit the farewell</DropdownMenuLinkItem>
             <DropdownMenuItem>Retire gracefully</DropdownMenuItem>
             <DropdownMenuItem variant="destructive">Delete the last line</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
+      </Section>
+
+      <Section title="Alert dialog">
+        <AlertDialog>
+          <AlertDialogTrigger render={<Button variant="destructive" />}>
+            Retire the line
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogMedia>
+                <span className="font-mono text-sm">{"//"}</span>
+              </AlertDialogMedia>
+              <AlertDialogTitle>Retire this line for good?</AlertDialogTitle>
+              <AlertDialogDescription>
+                It leaves the wall. There is no undo, only a new commit.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Keep it</AlertDialogCancel>
+              <AlertDialogAction variant="destructive">Retire it</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </Section>
 
       <Section title="Card">

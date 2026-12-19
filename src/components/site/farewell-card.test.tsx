@@ -28,4 +28,12 @@ describe("FarewellCard", () => {
     expect(screen.getByText("Friday deadline")).toBeInTheDocument();
     expect(screen.getByText('"Deferred forever."')).toBeInTheDocument();
   });
+
+  it("omits the footer without a note", () => {
+    const { container } = render(<FarewellCard farewell={{ ...farewell, note: undefined }} />);
+
+    expect(screen.getByText("@test_dev")).toBeInTheDocument();
+    expect(screen.queryByText(/Deferred forever/)).not.toBeInTheDocument();
+    expect(container.querySelector('[data-slot="card-footer"]')).toBeNull();
+  });
 });

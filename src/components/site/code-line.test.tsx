@@ -21,3 +21,11 @@ describe("CodeLine", () => {
     expect(screen.getByText("// sure")).toHaveAttribute("data-token", "comment");
   });
 });
+
+describe("CodeLine as a span", () => {
+  it("renders inside a span, so it can sit in a label", () => {
+    const { container } = render(<CodeLine as="span" segments={[{ kind: "plain", text: "x" }]} />);
+
+    expect(container.firstChild?.nodeName).toBe("SPAN");
+  });
+});

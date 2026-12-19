@@ -44,6 +44,10 @@ describe("UserMenu", () => {
 
     fireEvent.click(screen.getByRole("button", { name: auth.menuLabel }));
     expect(await screen.findByText("dev_user")).toBeInTheDocument();
+    expect(screen.getByRole("menuitem", { name: auth.yourFarewell })).toHaveAttribute(
+      "href",
+      "/farewell",
+    );
     fireEvent.click(screen.getByRole("menuitem", { name: auth.signOut }));
 
     await waitFor(() => expect(mocks.refresh).toHaveBeenCalled());

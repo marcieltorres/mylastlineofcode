@@ -10,11 +10,17 @@ const tokenClass: Record<TokenKind, string> = {
   plain: "text-card-foreground",
 };
 
-export function CodeLine({ segments, className }: { segments: CodeSegment[]; className?: string }) {
+type CodeLineProps = {
+  segments: CodeSegment[];
+  className?: string;
+  as?: "pre" | "span";
+};
+
+export function CodeLine({ segments, className, as: Tag = "pre" }: CodeLineProps) {
   return (
-    <pre
+    <Tag
       className={cn(
-        "overflow-x-auto rounded-md bg-muted px-3 py-2.5 font-mono text-sm leading-relaxed",
+        "block overflow-x-auto rounded-md bg-muted px-3 py-2.5 font-mono text-sm leading-relaxed whitespace-pre",
         className,
       )}
     >
@@ -25,6 +31,6 @@ export function CodeLine({ segments, className }: { segments: CodeSegment[]; cla
           </span>
         ))}
       </code>
-    </pre>
+    </Tag>
   );
 }

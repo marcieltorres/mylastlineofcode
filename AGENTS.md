@@ -89,7 +89,9 @@ CI (`.github/workflows/ci.yml`, reused by the other workflows) runs lint, format
 - Text and background token pairs must meet WCAG AA contrast (4.5:1) in both modes.
 - Compose classes with `cn` (re-exported from `@/lib/utils`).
 - `/design` is the internal visual reference (not indexed). Update it when adding tokens or base components.
-- All user-facing copy lives in `src/content/site.ts` (English for now, ready for i18n). Do not hardcode text in components.
+- All user-facing copy lives in `src/content/` (English for now, ready for i18n): `site.ts` for site copy, `farewell-options.ts` for the farewell catalog. Do not hardcode text in components.
+- Farewell catalog ids are append-only: never remove or rename one, since cards store only the ids.
+- The farewell wall domain lives in `src/farewells/`: `validation.ts` (catalog allowlist), `view.ts` (card view model, client-safe), `queries.ts` (server only; public reads use `'use cache'` with the `farewells` tag) and `actions.ts` (Server Actions that take the user from the session and call `updateTag`). UI: `/farewell` (form) and `/u/<login>` (public card); cached reads must sit inside `<Suspense>` after `await connection()`.
 - Example farewells and quotes must be fictional and clearly satirical: invented handles, never real people or real brand mascots.
 - Site components live in `src/components/site`; external links use `ExternalLink` (`target="_blank"` + `rel="noopener noreferrer"`).
 
