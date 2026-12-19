@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { farewellPage } from "@/content/site";
+import { farewellPage, site } from "@/content/site";
 
 import FarewellCardPage, { generateMetadata } from "./page";
 
@@ -21,10 +21,23 @@ describe("FarewellCardPage", () => {
     expect(screen.getByText("public farewell")).toBeInTheDocument();
   });
 
-  it("titles the page after the login", async () => {
+  it("titles the page and its link previews after the login, with the card URL", async () => {
+    const title = farewellPage.title("octocat");
+    const description = farewellPage.description("octocat");
+
     expect(await generateMetadata(props("octocat"))).toEqual({
-      title: farewellPage.title("octocat"),
-      description: farewellPage.description("octocat"),
+      title,
+      description,
+      alternates: { canonical: "/u/octocat" },
+      openGraph: {
+        type: "profile",
+        username: "octocat",
+        siteName: site.name,
+        title,
+        description,
+        url: "/u/octocat",
+      },
+      twitter: { card: "summary", title, description },
     });
   });
 
