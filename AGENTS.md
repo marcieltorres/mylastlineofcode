@@ -5,8 +5,10 @@ Instructions for AI coding agents working in this repository. Keep changes small
 ## Project Overview
 
 - MyLastLineOfCode: a humorous farewell wall where devs share the last line of code they wrote by hand before AI took over.
-- Planned stack: Next.js (App Router) + TypeScript, Tailwind CSS, Supabase (Postgres + GitHub OAuth), Shiki, hosted on Vercel.
-- Tone: nostalgia and self-irony. Use *retirement / farewell / end of an era* vocabulary; avoid death vocabulary (RIP, tombstone, funeral, mourning).
+- Stack: Next.js 16 (App Router) + TypeScript, Tailwind CSS 4, Vitest + Testing Library, pnpm, Node 26, hosted on Vercel.
+- Planned: Supabase (Postgres + GitHub OAuth), Shiki, dynamic OG images, i18n (EN + PT-BR).
+- Application code lives in `src/`; tests sit next to the code as `*.test.ts(x)`.
+- Tone: nostalgia and self-irony. Use _retirement / farewell / end of an era_ vocabulary; avoid death vocabulary (RIP, tombstone, funeral, mourning).
 
 ## Start Here
 
@@ -23,16 +25,48 @@ Instructions for AI coding agents working in this repository. Keep changes small
 
 ## Build, Test, And Run
 
-Not available yet: the application, tooling and CI will be added in the next pull request. Update this section when they land.
+Requires Node 26 (see `.nvmrc`) and pnpm (version pinned in `package.json` `packageManager`).
+
+```sh
+pnpm install         # install dependencies
+pnpm dev             # run the dev server at http://localhost:3000
+pnpm lint            # ESLint
+pnpm format:check    # Prettier (use `pnpm format` to fix)
+pnpm typecheck       # generate route types + tsc --noEmit
+pnpm test            # Vitest (use `pnpm test:coverage` for the coverage gate)
+pnpm build           # production build
+```
+
+CI (`.github/workflows/pull_request.yml`) runs lint, format check, typecheck, tests with coverage and build on every pull request. Run the same commands before pushing.
 
 ## Coding Standards
 
 - TypeScript with strict typing; avoid `any`.
+- ESLint (`eslint-config-next`) and Prettier (with `prettier-plugin-tailwindcss`) are the source of truth for style.
 - Follow `.editorconfig` (LF, UTF-8, 2-space indentation).
-- Add or update tests with behavior changes.
+- Add or update tests with behavior changes. The coverage gate in `vitest.config.mts` requires 100%.
+- No emoji in markdown files.
 
 ## Security Guardrails
 
 - Do not commit real secrets, tokens, credentials, private keys, or `.env` values.
 - User-generated content (code lines, notes) must be treated as untrusted input: validate and escape it.
 - Collect as little personal data as possible (city at most for location, never addresses).
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

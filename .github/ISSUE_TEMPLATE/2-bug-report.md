@@ -38,7 +38,6 @@ In other words, remove anything that doesn't make the bug go away.
 
 ### Environment
 
-
 ### Additional context
 
 <!-- Any additional information that can help understanding the problem.

@@ -19,4 +19,13 @@ Welcome! Please read our manifesto and coding style carefully before contributin
 
 # Coding Style
 
-The project is written in TypeScript. Linting and formatting (ESLint + Prettier) will be set up together with the application; until then, follow the [.editorconfig](.editorconfig).
+The project is written in TypeScript (strict mode).
+
+| Tool                                                                            | Description                              |
+| ------------------------------------------------------------------------------- | ---------------------------------------- |
+| [ESLint](https://eslint.org/) + `eslint-config-next`                            | linting, including Core Web Vitals rules |
+| [Prettier](https://prettier.io/) + `prettier-plugin-tailwindcss`                | formatting and Tailwind class ordering   |
+| [Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/) | tests, with a 100% coverage gate         |
+| [.editorconfig](.editorconfig)                                                  | line endings, charset and indentation    |
+
+Before opening a pull request, run `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test:coverage` and `pnpm build`.
