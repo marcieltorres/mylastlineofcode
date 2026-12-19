@@ -5,8 +5,8 @@ Instructions for AI coding agents working in this repository. Keep changes small
 ## Project Overview
 
 - MyLastLineOfCode: a humorous farewell wall where devs share the last line of code they wrote by hand before AI took over.
-- Stack: Next.js 16 (App Router) + TypeScript, Tailwind CSS 4, Vitest + Testing Library, pnpm, Node 26, hosted on Vercel.
-- Planned: Supabase (Postgres + GitHub OAuth), Shiki, dynamic OG images, i18n (EN + PT-BR).
+- Stack: Next.js 16 (App Router) + TypeScript, Tailwind CSS 4 + shadcn/ui, PostgreSQL with Drizzle ORM (Docker locally, Neon on preview/production), Vitest + Testing Library, pnpm, Node 26, hosted on Vercel.
+- Planned: Better Auth (GitHub sign-in), Shiki, dynamic OG images, i18n (EN + PT-BR).
 - Application code lives in `src/`; tests sit next to the code as `*.test.ts(x)`.
 - Tone: nostalgia and self-irony. Use _retirement / farewell / end of an era_ vocabulary; avoid death vocabulary (RIP, tombstone, funeral, mourning).
 
@@ -46,6 +46,17 @@ CI (`.github/workflows/ci.yml`, reused by the other workflows) runs lint, format
 - The Vercel CLI is not a project dependency: deploy jobs run it with `pnpm dlx vercel@<version>`, pinned in `VERCEL_CLI_VERSION` in each deploy workflow. To update it, change that value in both `pull_request.yml` and `deploy.yml`. Maintainers can use the same `pnpm dlx vercel@<version>` locally (e.g. `link`, `env`).
 - Do not deploy manually or run the Vercel CLI with a personal token on behalf of the project.
 - Vercel secrets live in the `preview` and `production` GitHub environments, never in repository-level secrets. Never use `pull_request_target`.
+
+## Database
+
+- Postgres with Drizzle ORM and the `postgres` (postgres.js) driver, so the same code runs against any Postgres. Client in `src/db/index.ts` (`getDb()`), tables in `src/db/schema.ts`, migrations in `drizzle/`.
+- Local development uses Postgres 18 in Docker (`docker-compose.yml`, `pnpm db:up`), the default in `.env.example`. Contributors need no external accounts.
+- Preview and production run on Neon (via the Vercel Marketplace).
+- Neon branches: `main` is production, `preview` is shared by preview deploys (maintainers may also use it locally). Never point `.env.local` at production.
+- Change the schema, then run `pnpm db:generate` and commit the generated migration. Never edit a migration that was already applied; create a new one.
+- `ci.yml` validates migrations against a throwaway Postgres service on every PR, forks included. Migrations also run in `pull_request.yml` (against `preview`) and `deploy.yml` (against `main`) before the build, using the `DATABASE_URL` secret of each GitHub environment. Do not run migrations against production from a local machine.
+- Tests must not depend on a real database.
+- `vercel install` / `vercel link` may append `.env*` to `.gitignore`; revert it (it would ignore `.env.example`).
 
 ## Coding Standards
 

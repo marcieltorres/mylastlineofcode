@@ -27,6 +27,10 @@ The project is written in TypeScript (strict mode).
 | [Prettier](https://prettier.io/) + `prettier-plugin-tailwindcss`                | formatting and Tailwind class ordering                                         |
 | [Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/) | tests, with a 100% coverage gate                                               |
 | [shadcn/ui](https://ui.shadcn.com/)                                             | design system: base components in `src/components/ui`, tokens in `globals.css` |
+| [Drizzle ORM](https://orm.drizzle.team/) + Drizzle Kit                          | database schema in `src/db/schema.ts`, migrations generated into `drizzle/`    |
+| [Docker Compose](https://docs.docker.com/compose/)                              | local PostgreSQL (`pnpm db:up`), no external accounts needed                   |
 | [.editorconfig](.editorconfig)                                                  | line endings, charset and indentation                                          |
 
 Before opening a pull request, run `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test:coverage` and `pnpm build`.
+
+If you changed the database schema, run `pnpm db:generate`, commit the generated migration and check it with `pnpm db:migrate` against your local database. See the [README](README.md#how-to-install-run-and-test) for the local setup.
