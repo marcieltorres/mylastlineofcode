@@ -6,10 +6,18 @@ import { useEffect, useState, useTransition } from "react";
 import { authClient } from "@/auth/client";
 import { Button } from "@/components/ui/button";
 import { auth } from "@/content/site";
+import { cn } from "@/lib/utils";
 
 import { GitHubIcon } from "./github-icon";
 
-export function SignInButton({ github, devLogin }: { github: boolean; devLogin: boolean }) {
+type SignInButtonProps = {
+  github: boolean;
+  devLogin: boolean;
+  /** Header mode: short label on small screens, no dev sign-in there, error below the button. */
+  compact?: boolean;
+};
+
+export function SignInButton({ github, devLogin, compact = false }: SignInButtonProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [requesting, setRequesting] = useState(false);
@@ -51,21 +59,45 @@ export function SignInButton({ github, devLogin }: { github: boolean; devLogin: 
   }
 
   return (
-    <div className="flex items-center gap-1">
+    <div className={cn("flex flex-wrap items-center gap-1", compact && "relative flex-nowrap")}>
       {failed && (
-        <p role="alert" className="text-xs text-destructive">
+        <p
+          role="alert"
+          className={cn(
+            "text-xs text-destructive",
+            compact &&
+              "absolute top-full right-0 mt-2 w-max max-w-64 rounded-md bg-popover p-2 shadow-md ring-1 ring-foreground/10",
+          )}
+        >
           {auth.signInError}
         </p>
       )}
       {devLogin && (
-        <Button variant="ghost" disabled={pending} onClick={signInAsDevUser}>
+        <Button
+          variant="ghost"
+          disabled={pending}
+          onClick={signInAsDevUser}
+          className={cn(compact && "hidden sm:inline-flex")}
+        >
           {auth.signInDev}
         </Button>
       )}
       {github && (
-        <Button variant="outline" disabled={pending} onClick={signInWithGitHub}>
+        <Button
+          variant="outline"
+          disabled={pending}
+          onClick={signInWithGitHub}
+          aria-label={auth.signIn}
+        >
           <GitHubIcon className="size-4" />
-          {auth.signIn}
+          {compact ? (
+            <>
+              <span className="sm:hidden">{auth.signInShort}</span>
+              <span className="hidden sm:inline">{auth.signIn}</span>
+            </>
+          ) : (
+            auth.signIn
+          )}
         </Button>
       )}
     </div>

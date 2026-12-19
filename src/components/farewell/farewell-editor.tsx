@@ -30,7 +30,7 @@ function SignInInvitation({ children }: { children?: React.ReactNode }) {
       <FormHeader />
       <section
         aria-labelledby="sign-in-invitation"
-        className="flex flex-col items-start gap-4 rounded-xl border p-6"
+        className="flex flex-col items-start gap-4 rounded-xl border p-4 sm:p-6"
       >
         <h2 id="sign-in-invitation" className="font-heading text-xl font-bold">
           {farewellForm.signedOut.title}

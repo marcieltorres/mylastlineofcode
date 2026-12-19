@@ -54,6 +54,19 @@ describe("FarewellForm", () => {
     expect(within(card).getByText(farewellForm.preview.placeholders.line)).toBeInTheDocument();
   });
 
+  it("places the preview between the fields and the submit button", () => {
+    const { container } = render(
+      <FarewellForm login="octocat" initial={null} currentYear={2026} />,
+    );
+
+    const form = container.querySelector("form");
+    const submit = screen.getByRole("button", { name: farewellForm.submit });
+    expect(form).not.toBeNull();
+    expect(form).not.toContainElement(submit);
+    expect(submit).toHaveAttribute("form", form?.id);
+    expect(preview().compareDocumentPosition(submit)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
   it("shows the line in the preview before the other choices", () => {
     render(<FarewellForm login="octocat" initial={null} currentYear={2026} />);
 

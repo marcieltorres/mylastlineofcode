@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function FarewellPage({ searchParams }: PageProps<"/farewell">) {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-6 py-16">
+    <main className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 py-12 sm:px-6 sm:py-16">
       <Suspense fallback={<div aria-hidden="true" className="h-96 rounded-xl bg-muted/50" />}>
         <FarewellEditor searchParams={searchParams} />
       </Suspense>

@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 
 export default function ManifestoPage() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-col gap-12 px-6 py-20">
+    <main className="mx-auto flex w-full max-w-3xl flex-col gap-12 px-4 py-12 sm:px-6 sm:py-20">
       <header className="flex flex-col gap-6">
-        <h1 className="font-heading text-4xl font-bold tracking-tight sm:text-5xl">
+        <h1 className="font-heading text-3xl font-bold tracking-tight sm:text-5xl">
           {manifesto.title}
         </h1>
         {manifesto.intro.map((paragraph) => (

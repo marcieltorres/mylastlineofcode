@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: PageProps<"/u/[login]">): Pro
 
 export default function FarewellCardPage({ params }: PageProps<"/u/[login]">) {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-col px-6 py-16">
+    <main className="mx-auto flex w-full max-w-xl flex-col px-4 py-12 sm:px-6 sm:py-16">
       <Suspense fallback={<p className="text-sm text-muted-foreground">{farewellPage.loading}</p>}>
         <PublicFarewell params={params} />
       </Suspense>

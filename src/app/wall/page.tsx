@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 
 export default function WallPage({ searchParams }: PageProps<"/wall">) {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-6 py-16">
+    <main className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 py-12 sm:px-6 sm:py-16">
       <header className="flex flex-col gap-4">
-        <h1 className="font-heading text-4xl font-bold tracking-tight sm:text-5xl">{wall.title}</h1>
-        <p className="max-w-2xl text-lg text-muted-foreground">{wall.intro}</p>
+        <h1 className="font-heading text-3xl font-bold tracking-tight sm:text-5xl">{wall.title}</h1>
+        <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">{wall.intro}</p>
       </header>
       <Suspense fallback={<FarewellsSkeleton />}>
         <WallFarewells searchParams={searchParams} />

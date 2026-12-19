@@ -110,7 +110,8 @@
     @apply border-border outline-ring/50;
   }
   html {
-    @apply font-sans;
+    /* Keeps anchored headings clear of the sticky header. */
+    @apply scroll-pt-16 font-sans;
   }
   body {
     @apply bg-background text-foreground;

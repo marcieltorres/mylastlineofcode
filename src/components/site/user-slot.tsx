@@ -16,10 +16,10 @@ export async function UserSlot() {
   if (session) {
     return <UserMenu user={{ name: session.user.name, image: session.user.image }} />;
   }
-  return <SignInButton github={isGitHubConfigured()} devLogin={isDevLoginEnabled()} />;
+  return <SignInButton compact github={isGitHubConfigured()} devLogin={isDevLoginEnabled()} />;
 }
 
 /** Same footprint as the sign-in button, so the header does not jump while the slot streams in. */
 export function UserSlotFallback() {
-  return <div aria-hidden="true" className="h-8 w-44 rounded-lg bg-muted/50" />;
+  return <div aria-hidden="true" className="h-10 w-24 rounded-lg bg-muted/50 sm:h-8 sm:w-44" />;
 }

@@ -9,6 +9,9 @@ vi.mock("./user-slot", () => ({
   UserSlot: () => <p>user slot</p>,
   UserSlotFallback: () => null,
 }));
+vi.mock("./mobile-nav", () => ({
+  MobileNav: ({ className }: { className?: string }) => <p className={className}>mobile nav</p>,
+}));
 
 describe("SiteHeader", () => {
   it("renders the main navigation", () => {
@@ -33,5 +36,12 @@ describe("SiteHeader", () => {
     render(<SiteHeader />);
 
     expect(screen.getByText("user slot")).toBeInTheDocument();
+  });
+
+  it("hides the main navigation on small screens and shows the mobile menu instead", () => {
+    render(<SiteHeader />);
+
+    expect(screen.getByRole("navigation", { name: "Main" })).toHaveClass("hidden", "sm:flex");
+    expect(screen.getByText("mobile nav")).toHaveClass("sm:hidden");
   });
 });

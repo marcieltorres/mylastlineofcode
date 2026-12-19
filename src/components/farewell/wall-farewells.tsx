@@ -41,7 +41,7 @@ function EmptyState({
   href: string;
 }) {
   return (
-    <div className="flex flex-col items-start gap-3 rounded-xl border p-6">
+    <div className="flex flex-col items-start gap-3 rounded-xl border p-4 sm:p-6">
       <h2 className="font-heading font-bold">{title}</h2>
       <p className="text-sm text-muted-foreground">{description}</p>
       <Link href={href} className={buttonVariants({ variant: "outline" })}>

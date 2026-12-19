@@ -6,7 +6,7 @@ import { ExternalLink } from "./external-link";
 export function SiteFooter() {
   return (
     <footer className="border-t">
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 py-10 sm:flex-row sm:justify-between">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 py-10 sm:flex-row sm:justify-between sm:px-6">
         <div className="flex max-w-sm flex-col gap-2">
           <p className="font-mono text-sm font-bold">{site.name}</p>
           <CodeComment className="text-xs">{footer.madeByAi}</CodeComment>

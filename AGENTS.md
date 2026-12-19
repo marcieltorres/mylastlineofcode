@@ -88,6 +88,7 @@ CI (`.github/workflows/ci.yml`, reused by the other workflows) runs lint, format
 - Visual direction: late-night terminal / code editor. Geist for body text, Geist Mono for headings (`font-heading`) and code.
 - Text and background token pairs must meet WCAG AA contrast (4.5:1) in both modes.
 - Compose classes with `cn` (re-exported from `@/lib/utils`).
+- Mobile first: check every page at 320px and 375px with no horizontal scroll. Below `sm` the header shows `MobileNav` (a `Sheet`) instead of the inline nav, and buttons grow to touch size (they keep the compact density from `sm` up). Grids holding code lines need `grid-cols-1` (`minmax(0,1fr)`) so long lines scroll inside the card instead of widening the page.
 - `/design` is the internal visual reference (not indexed). Update it when adding tokens or base components.
 - All user-facing copy lives in `src/content/` (English for now, ready for i18n): `site.ts` for site copy, `farewell-options.ts` for the farewell catalog. Do not hardcode text in components.
 - Farewell catalog ids are append-only: never remove or rename one, since cards store only the ids.

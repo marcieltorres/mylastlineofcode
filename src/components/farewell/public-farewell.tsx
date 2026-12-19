@@ -25,15 +25,15 @@ export async function PublicFarewell({ params }: { params: Promise<{ login: stri
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col items-start gap-3">
-        <h1 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+        <h1 className="font-heading text-3xl font-bold tracking-tight wrap-anywhere sm:text-4xl">
           {farewellPage.title(entry.login)}
         </h1>
         <ExternalLink
           href={`https://github.com/${encodeURIComponent(entry.login)}`}
-          className={buttonVariants({ variant: "outline", size: "sm" })}
+          className={buttonVariants({ variant: "outline", size: "sm", className: "max-w-full" })}
         >
           <GitHubIcon className="size-4" />
-          {farewellPage.githubProfile(entry.login)}
+          <span className="truncate">{farewellPage.githubProfile(entry.login)}</span>
         </ExternalLink>
       </header>
       <FarewellCard farewell={entry.farewell} />

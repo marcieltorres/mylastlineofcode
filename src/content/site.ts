@@ -28,8 +28,17 @@ export const nav = [
   { label: "Manifesto", href: "/manifesto" },
 ] as const;
 
+export const mobileNav = {
+  open: "Open menu",
+  title: "Menu",
+  description: "Pick a page. Your fingers still remember how to tap.",
+  close: "Close menu",
+  repo: "GitHub repository",
+} as const;
+
 export const auth = {
   signIn: "Sign in with GitHub",
+  signInShort: "Sign in",
   signInDev: "Sign in as dev user",
   signOut: "Sign out",
   yourFarewell: "Your farewell",
