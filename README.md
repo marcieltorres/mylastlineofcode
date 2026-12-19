@@ -102,6 +102,21 @@ Pending database migrations run before each deploy (preview: Neon `preview` bran
 | [pull_request.yml](.github/workflows/pull_request.yml) | pull request from this repository | preview deploy, URL commented on the PR |
 | [deploy.yml](.github/workflows/deploy.yml)             | push to `main`                    | production deploy                       |
 
+### Authentication
+
+A single GitHub OAuth App (the production one) serves both Production and Preview. Its only callback URL is `https://mylastlineofcode.vercel.app/api/auth/callback/github`: no wildcard and no localhost (local development uses a separate dev app, see [Local sign-in](#local-sign-in)). Previews sign in through production with Better Auth's OAuth proxy: GitHub redirects to production, which forwards the result to the preview, and the user is created in the preview database.
+
+Variables are set in the Vercel project settings as sensitive values, never in GitHub secrets:
+
+| Variable                                    | Production                            | Preview                             |
+| ------------------------------------------- | ------------------------------------- | ----------------------------------- |
+| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | production OAuth App                  | same as Production                  |
+| `OAUTH_PROXY_SECRET`                        | random value                          | **same** value as Production        |
+| `BETTER_AUTH_SECRET`                        | random value                          | **different** random value          |
+| `BETTER_AUTH_URL`                           | `https://mylastlineofcode.vercel.app` | not set (derived from `VERCEL_URL`) |
+
+Generate random values with `openssl rand -base64 32`. The OAuth proxy only works when production runs the same `better-auth` version as the preview: a PR that adds or upgrades it cannot complete a preview sign-in until it is merged.
+
 ## Contributing
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): manifesto and coding style
