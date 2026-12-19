@@ -4,11 +4,17 @@ import { Suspense } from "react";
 import { PublicFarewell } from "@/components/farewell/public-farewell";
 import { farewellPage } from "@/content/site";
 import { isGitHubLogin } from "@/farewells/login";
+import { pageMetadata } from "@/lib/page-metadata";
 
 export async function generateMetadata({ params }: PageProps<"/u/[login]">): Promise<Metadata> {
   const { login } = await params;
   if (!isGitHubLogin(login)) return {};
-  return { title: farewellPage.title(login), description: farewellPage.description(login) };
+  return pageMetadata({
+    title: farewellPage.title(login),
+    description: farewellPage.description(login),
+    path: `/u/${login}`,
+    openGraph: { type: "profile", username: login },
+  });
 }
 
 export default function FarewellCardPage({ params }: PageProps<"/u/[login]">) {

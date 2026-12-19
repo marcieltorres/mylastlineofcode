@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 
 import { CodeComment } from "@/components/site/code-comment";
 import { manifesto } from "@/content/site";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: manifesto.title,
   description: manifesto.stagesTitle,
-};
+  path: "/manifesto",
+});
 
 export default function ManifestoPage() {
   return (

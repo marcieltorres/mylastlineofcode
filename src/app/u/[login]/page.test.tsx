@@ -21,10 +21,16 @@ describe("FarewellCardPage", () => {
     expect(screen.getByText("public farewell")).toBeInTheDocument();
   });
 
-  it("titles the page after the login", async () => {
-    expect(await generateMetadata(props("octocat"))).toEqual({
-      title: farewellPage.title("octocat"),
-      description: farewellPage.description("octocat"),
+  it("titles the page and its link previews after the login, with the card URL", async () => {
+    const title = farewellPage.title("octocat");
+    const description = farewellPage.description("octocat");
+
+    expect(await generateMetadata(props("octocat"))).toMatchObject({
+      title,
+      description,
+      alternates: { canonical: "/u/octocat" },
+      openGraph: { type: "profile", username: "octocat", title, description, url: "/u/octocat" },
+      twitter: { title, description },
     });
   });
 
