@@ -28,12 +28,13 @@ Not a single line in this repository was written by hand. Yes, we see the irony.
 ## Technology and Resources
 
 - [Node.js 26](https://nodejs.org/) - **pre-requisite**
+- [Docker](https://www.docker.com/get-started) + [Docker Compose](https://docs.docker.com/compose/) - **pre-requisite** (local Postgres)
 - [pnpm](https://pnpm.io/) - **pre-requisite**
 - [Next.js](https://nextjs.org/) (App Router) + [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS](https://tailwindcss.com/)
 - [Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/)
 - [ESLint](https://eslint.org/) + [Prettier](https://prettier.io/)
-- [Neon](https://neon.tech/) (Postgres) + [Drizzle ORM](https://orm.drizzle.team/)
+- [Postgres](https://www.postgresql.org/) ([Neon](https://neon.tech/) in production, Docker locally) + [Drizzle ORM](https://orm.drizzle.team/)
 - [Vercel](https://vercel.com/) for hosting
 
 ## How to install, run and test
@@ -42,9 +43,21 @@ Not a single line in this repository was written by hand. Yes, we see the irony.
 
 Copy [.env.example](.env.example) to `.env.local` and fill it in. Never commit real values.
 
-| Variable       | Description                                                                           | Required |
-| -------------- | ------------------------------------------------------------------------------------- | -------- |
-| `DATABASE_URL` | Neon Postgres connection string. Locally, use the `preview` branch, never production. | Yes      |
+| Variable       | Description                                                                                      | Required |
+| -------------- | ------------------------------------------------------------------------------------------------ | -------- |
+| `DATABASE_URL` | Postgres connection string. Defaults to the local Docker database. Never point it at production. | Yes      |
+
+### Quick start
+
+```sh
+cp .env.example .env.local
+pnpm install
+pnpm db:up        # local Postgres in Docker
+pnpm db:migrate   # create the tables
+pnpm dev          # http://localhost:3000
+```
+
+No external accounts are needed to run the project locally.
 
 ### Commands
 
@@ -60,13 +73,15 @@ Copy [.env.example](.env.example) to `.env.local` and fill it in. Never commit r
 | tests         | `pnpm test`          | run the tests                           |
 | test/coverage | `pnpm test:coverage` | run the tests with the coverage gate    |
 | build         | `pnpm build`         | production build                        |
+| db/up         | `pnpm db:up`         | start the local Postgres (Docker)       |
+| db/down       | `pnpm db:down`       | stop the local Postgres                 |
 | db/generate   | `pnpm db:generate`   | generate a migration from the schema    |
 | db/migrate    | `pnpm db:migrate`    | apply pending migrations                |
 | db/studio     | `pnpm db:studio`     | browse the database with Drizzle Studio |
 
 ## Deploy
 
-Pending database migrations run before each deploy (preview: Neon `preview` branch, production: Neon `main` branch). The app is deployed to [Vercel](https://vercel.com/) by GitHub Actions, never by Vercel's Git integration (disabled in [vercel.json](vercel.json)). Both deploys only run after CI (lint, format, typecheck, tests and build) passes.
+Pending database migrations run before each deploy (preview: Neon `preview` branch, production: Neon `main` branch). The app is deployed to [Vercel](https://vercel.com/) by GitHub Actions, never by Vercel's Git integration (disabled in [vercel.json](vercel.json)). Both deploys only run after CI (lint, format, typecheck, migrations against a throwaway Postgres, tests and build) passes.
 
 | Workflow                                               | Trigger                           | Result                                  |
 | ------------------------------------------------------ | --------------------------------- | --------------------------------------- |

@@ -48,10 +48,12 @@ CI (`.github/workflows/ci.yml`, reused by the other workflows) runs lint, format
 
 ## Database
 
-- Postgres on Neon (via the Vercel Marketplace) with Drizzle ORM. Client in `src/db/index.ts` (`getDb()`), tables in `src/db/schema.ts`, migrations in `drizzle/`.
-- Neon branches: `main` is production, `preview` is shared by preview deploys and local development. Never point `.env.local` at production.
+- Postgres with Drizzle ORM and the `postgres` (postgres.js) driver, so the same code runs against any Postgres. Client in `src/db/index.ts` (`getDb()`), tables in `src/db/schema.ts`, migrations in `drizzle/`.
+- Local development uses Postgres 18 in Docker (`docker-compose.yml`, `pnpm db:up`), the default in `.env.example`. Contributors need no external accounts.
+- Preview and production run on Neon (via the Vercel Marketplace).
+- Neon branches: `main` is production, `preview` is shared by preview deploys (maintainers may also use it locally). Never point `.env.local` at production.
 - Change the schema, then run `pnpm db:generate` and commit the generated migration. Never edit a migration that was already applied; create a new one.
-- Migrations run in CI (`pull_request.yml` against `preview`, `deploy.yml` against `main`) before the build, using the `DATABASE_URL` secret of each GitHub environment. Do not run migrations against production from a local machine.
+- `ci.yml` validates migrations against a throwaway Postgres service on every PR, forks included. Migrations also run in `pull_request.yml` (against `preview`) and `deploy.yml` (against `main`) before the build, using the `DATABASE_URL` secret of each GitHub environment. Do not run migrations against production from a local machine.
 - Tests must not depend on a real database.
 - `vercel install` / `vercel link` may append `.env*` to `.gitignore`; revert it (it would ignore `.env.example`).
 
