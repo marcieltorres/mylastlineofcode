@@ -34,6 +34,7 @@ Not a single line in this repository was written by hand. Yes, we see the irony.
 - [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/) ([Base UI](https://base-ui.com/) primitives)
 - [PostgreSQL](https://www.postgresql.org/) - Docker locally, [Neon](https://neon.tech/) on preview and production
 - [Drizzle ORM](https://orm.drizzle.team/) + [Drizzle Kit](https://orm.drizzle.team/docs/kit-overview) - schema, queries and migrations
+- [Better Auth](https://www.better-auth.com/) - GitHub sign-in, sessions stored in Postgres
 - [Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/)
 - [ESLint](https://eslint.org/) + [Prettier](https://prettier.io/)
 - [Vercel](https://vercel.com/) - hosting, deployed by GitHub Actions
@@ -44,9 +45,13 @@ Not a single line in this repository was written by hand. Yes, we see the irony.
 
 Copy [.env.example](.env.example) to `.env.local` and fill it in. Never commit real values.
 
-| Variable       | Description                                                                                      | Required |
-| -------------- | ------------------------------------------------------------------------------------------------ | -------- |
-| `DATABASE_URL` | Postgres connection string. Defaults to the local Docker database. Never point it at production. | Yes      |
+| Variable                                    | Description                                                                                                        | Required    |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------- |
+| `DATABASE_URL`                              | Postgres connection string. Defaults to the local Docker database. Never point it at production.                   | Yes         |
+| `BETTER_AUTH_SECRET`                        | Secret that signs sessions. Generate with `openssl rand -base64 32`.                                               | For sign-in |
+| `BETTER_AUTH_URL`                           | Base URL of the app (`http://localhost:3000` locally). Derived from `VERCEL_URL` on previews.                      | For sign-in |
+| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | GitHub OAuth App credentials. Optional locally (the GitHub provider is disabled without them), required on Vercel. | No          |
+| `OAUTH_PROXY_SECRET`                        | Lets previews sign in through production's OAuth App. Production and Preview only, never local.                    | No          |
 
 ### Quick start
 
@@ -59,6 +64,14 @@ pnpm dev          # http://localhost:3000
 ```
 
 No external accounts are needed to run the project locally.
+
+### Local sign-in
+
+Sign-in is not needed for most contributions. To test the real GitHub sign-in locally:
+
+1. Create a GitHub OAuth App (Settings, Developer settings, OAuth Apps, New OAuth App) with homepage `http://localhost:3000` and callback URL `http://localhost:3000/api/auth/callback/github`.
+2. Generate a client secret and put the client ID and secret in `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in `.env.local`.
+3. Set `BETTER_AUTH_SECRET` (`openssl rand -base64 32`) and restart `pnpm dev`. `http://localhost:3000/api/auth/ok` should answer `{"ok":true}`.
 
 ### Commands
 
@@ -88,6 +101,21 @@ Pending database migrations run before each deploy (preview: Neon `preview` bran
 | ------------------------------------------------------ | --------------------------------- | --------------------------------------- |
 | [pull_request.yml](.github/workflows/pull_request.yml) | pull request from this repository | preview deploy, URL commented on the PR |
 | [deploy.yml](.github/workflows/deploy.yml)             | push to `main`                    | production deploy                       |
+
+### Authentication
+
+A single GitHub OAuth App (the production one) serves both Production and Preview. Its only callback URL is `https://mylastlineofcode.vercel.app/api/auth/callback/github`: no wildcard and no localhost (local development uses a separate dev app, see [Local sign-in](#local-sign-in)). Previews sign in through production with Better Auth's OAuth proxy: GitHub redirects to production, which forwards the result to the preview, and the user is created in the preview database.
+
+Variables are set in the Vercel project settings as sensitive values, never in GitHub secrets:
+
+| Variable                                    | Production                            | Preview                             |
+| ------------------------------------------- | ------------------------------------- | ----------------------------------- |
+| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | production OAuth App                  | same as Production                  |
+| `OAUTH_PROXY_SECRET`                        | random value                          | **same** value as Production        |
+| `BETTER_AUTH_SECRET`                        | random value                          | **different** random value          |
+| `BETTER_AUTH_URL`                           | `https://mylastlineofcode.vercel.app` | not set (derived from `VERCEL_URL`) |
+
+Generate random values with `openssl rand -base64 32`. The OAuth proxy only works when production runs the same `better-auth` version as the preview: a PR that adds or upgrades it cannot complete a preview sign-in until it is merged.
 
 ## Contributing
 
