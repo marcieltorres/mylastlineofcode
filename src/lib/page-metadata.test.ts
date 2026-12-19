@@ -17,7 +17,7 @@ describe("pageMetadata", () => {
         description: "Description",
         url: "/page",
       },
-      twitter: { card: "summary", title: "Title", description: "Description" },
+      twitter: { card: "summary_large_image", title: "Title", description: "Description" },
     });
   });
 

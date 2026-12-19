@@ -6,7 +6,7 @@ Instructions for AI coding agents working in this repository. Keep changes small
 
 - MyLastLineOfCode: a humorous farewell wall where devs share the last line of code they wrote by hand before AI took over.
 - Stack: Next.js 16 (App Router) + TypeScript, Tailwind CSS 4 + shadcn/ui, PostgreSQL with Drizzle ORM (Docker locally, Neon on preview/production), Better Auth (GitHub sign-in only), Vitest + Testing Library, pnpm, Node 26, hosted on Vercel.
-- Planned: Shiki, dynamic OG images, i18n (EN + PT-BR).
+- Planned: Shiki, i18n (EN + PT-BR).
 - Application code lives in `src/`; tests sit next to the code as `*.test.ts(x)`.
 - Tone: nostalgia and self-irony. Use _retirement / farewell / end of an era_ vocabulary; avoid death vocabulary (RIP, tombstone, funeral, mourning).
 
@@ -97,6 +97,7 @@ CI (`.github/workflows/ci.yml`, reused by the other workflows) runs a production
 - All user-facing copy lives in `src/content/` (English for now, ready for i18n): `site.ts` for site copy, `farewell-options.ts` for the farewell catalog. Do not hardcode text in components.
 - Farewell catalog ids are append-only: never remove or rename one, since cards store only the ids.
 - The farewell wall domain lives in `src/farewells/`: `validation.ts` (catalog allowlist), `view.ts` (card view model, client-safe), `queries.ts` (server only; public reads use `'use cache'` with the `farewells` tag), `wall-params.ts` (allowlist for the `/wall` query string) and `actions.ts` (Server Actions that take the user from the session and call `updateTag`). UI: `/farewell` (form), `/wall` (every card, language filter and "Load more" via the query string) and `/u/<login>` (public card); cached reads must sit inside `<Suspense>` after `await connection()`.
+- Link previews: shareable pages build their metadata with `pageMetadata()` (`src/lib/page-metadata.ts`), since Next.js merges `openGraph` and `twitter` shallowly. Open Graph images are generated with `opengraph-image.tsx` (`ImageResponse`): `src/app/opengraph-image.tsx` (site image, re-exported by pages with their own `openGraph`, like `/wall` and `/manifesto`) and `src/app/u/[login]/opengraph-image.tsx` (the card, falling back to the site image). Markup, fonts and colors live in `src/og/`: inline styles only, Geist TTFs in `assets/fonts/` (OFL), and dark theme colors in `src/og/theme.ts`, converted to hex and kept in sync with `globals.css` by its test. Update both when changing dark tokens.
 - Example farewells and quotes must be fictional and clearly satirical: invented handles, never real people or real brand mascots.
 - Site components live in `src/components/site`; external links use `ExternalLink` (`target="_blank"` + `rel="noopener noreferrer"`).
 

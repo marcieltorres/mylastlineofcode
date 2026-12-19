@@ -141,6 +141,13 @@ export const farewellPage = {
   loading: "Loading the farewell...",
 } as const;
 
+export const ogImage = {
+  siteAlt: "MyLastLineOfCode: a farewell party for hand-written code",
+  cardAlt: "A farewell card with the last line of code written by hand, on MyLastLineOfCode",
+  editor: "Editor",
+  reason: "Reason",
+} as const;
+
 export const hero = {
   eyebrow: "A farewell party for hand-written code",
   title: "MyLastLineOfCode",

@@ -29,6 +29,6 @@ export function pageMetadata({ title, description, path, openGraph }: PageMetada
       url: path,
       ...openGraph,
     },
-    twitter: { card: "summary", title, description },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
