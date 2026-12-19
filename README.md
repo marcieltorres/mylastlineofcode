@@ -98,12 +98,13 @@ To test the real GitHub sign-in locally (optional):
 
 ## Deploy
 
-Pending database migrations run before each deploy (preview: Neon `preview` branch, production: Neon `main` branch). The app is deployed to [Vercel](https://vercel.com/) by GitHub Actions, never by Vercel's Git integration (disabled in [vercel.json](vercel.json)). Both deploys only run after CI (lint, format, typecheck, migrations against a throwaway Postgres, tests and build) passes.
+Pending database migrations run before each deploy (preview: Neon `preview` branch, production: Neon `main` branch). The app is deployed to [Vercel](https://vercel.com/) by GitHub Actions, never by Vercel's Git integration (disabled in [vercel.json](vercel.json)). Both deploys only run after CI (dependency audit, lint, format, typecheck, migrations against a throwaway Postgres, tests and build) passes.
 
-| Workflow                                               | Trigger                           | Result                                  |
-| ------------------------------------------------------ | --------------------------------- | --------------------------------------- |
-| [pull_request.yml](.github/workflows/pull_request.yml) | pull request from this repository | preview deploy, URL commented on the PR |
-| [deploy.yml](.github/workflows/deploy.yml)             | push to `main`                    | production deploy                       |
+| Workflow                                                         | Trigger                           | Result                                                     |
+| ---------------------------------------------------------------- | --------------------------------- | ---------------------------------------------------------- |
+| [pull_request.yml](.github/workflows/pull_request.yml)           | pull request from this repository | preview deploy, URL commented on the PR                    |
+| [deploy.yml](.github/workflows/deploy.yml)                       | push to `main`                    | production deploy                                          |
+| [dependency_review.yml](.github/workflows/dependency_review.yml) | pull request                      | fails on new dependencies with high or critical advisories |
 
 ### Authentication
 

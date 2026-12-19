@@ -51,6 +51,18 @@ describe("createAuthOptions", () => {
     ]);
   });
 
+  it("encrypts the stored OAuth tokens", async () => {
+    const { createAuthOptions } = await import("./server");
+
+    expect(createAuthOptions(env).account).toEqual({ encryptOAuthTokens: true });
+  });
+
+  it("does not track the client IP address", async () => {
+    const { createAuthOptions } = await import("./server");
+
+    expect(createAuthOptions(env).advanced).toEqual({ ipAddress: { disableIpTracking: true } });
+  });
+
   it("registers GitHub with the configured credentials", async () => {
     const { createAuthOptions } = await import("./server");
 

@@ -24,6 +24,11 @@ export function createAuthOptions(env: AuthEnv) {
     secret: env.secret,
     baseURL: env.baseURL,
     trustedOrigins,
+    // The GitHub token is never used after sign-in, so it is stored encrypted.
+    account: { encryptOAuthTokens: true },
+    // Collect as little personal data as possible: sessions store no IP address. This also
+    // turns off Better Auth's per-IP rate limit (it skips requests without an IP).
+    advanced: { ipAddress: { disableIpTracking: true } },
     socialProviders: env.github && {
       github: {
         ...env.github,
