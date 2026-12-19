@@ -35,7 +35,9 @@ export function FarewellCard({ farewell }: { farewell: Farewell }) {
           {farewell.reason}
         </p>
       </CardContent>
-      <CardFooter className="border-t py-3 italic">&quot;{farewell.note}&quot;</CardFooter>
+      {farewell.note && (
+        <CardFooter className="border-t py-3 italic">&quot;{farewell.note}&quot;</CardFooter>
+      )}
     </Card>
   );
 }

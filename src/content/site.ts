@@ -31,6 +31,7 @@ export const auth = {
   signIn: "Sign in with GitHub",
   signInDev: "Sign in as dev user",
   signOut: "Sign out",
+  yourFarewell: "Your farewell",
   menuLabel: "Account menu",
   signInError: "Sign-in failed. The keyboard is still warm, try again.",
   signOutError: "Sign-out failed. Your session refuses to retire, try again.",
@@ -48,8 +49,68 @@ export type Farewell = {
   editor: string;
   line: CodeSegment[];
   reason: string;
-  note: string;
+  note?: string;
 };
+
+export const farewellForm = {
+  errors: {
+    lineId: "Pick the last line you wrote by hand.",
+    year: "Pick a year from the list.",
+    period: "Pick early, mid or late.",
+    placeId: "Pick where it happened.",
+    editorId: "Pick the editor you used.",
+    reasonId: "Pick why you retired.",
+    signedOut: "Sign in with GitHub to publish your farewell.",
+    saveFailed: "Could not save your farewell. The keyboard is still warm, try again.",
+    removeFailed: "Could not remove your farewell. It refuses to retire, try again.",
+  },
+  title: "Write your farewell",
+  intro:
+    "Pick your last hand-written line, when and where it happened, and why your hands retired. Thirty seconds, tops.",
+  comingSoon: "Coming soon: write your own last line. For now, pick a classic from the catalog.",
+  disclaimer:
+    "Never paste real code, secrets or anything from work here. Your last line is a memory, not a commit.",
+  line: {
+    legend: "Your last line",
+    filterLabel: "Filter by language",
+    allLanguages: "All",
+  },
+  year: { label: "Year", placeholder: "Pick a year" },
+  period: { legend: "Part of the year" },
+  place: { legend: "Where" },
+  editor: { legend: "Editor" },
+  reason: { legend: "Why you retired" },
+  preview: {
+    title: "Preview",
+    empty: "Your card shows up here as you pick.",
+  },
+  submit: "Publish my farewell",
+  submitting: "Publishing...",
+  remove: "Remove my farewell",
+  removing: "Removing...",
+  signedOut: {
+    title: "Sign in to write your farewell",
+    description:
+      "We keep your GitHub login, avatar and email from the sign-in, plus the choices on your card. No passwords, no free text, no real code.",
+    unavailable: "Sign-in is not available right now. The farewell party will reopen soon.",
+  },
+  loadFailed: "Could not load your farewell. The keyboard is still warm, try again in a moment.",
+} as const;
+
+export const farewellPage = {
+  title: (login: string) => `@${login}'s last line`,
+  description: (login: string) =>
+    `The last line of code @${login} wrote by hand, before AI took over.`,
+  shareTitle: "Share your farewell",
+  shareText: (login: string) => `@${login}'s last line of code written by hand. ${site.hashtag}`,
+  copyLink: "Copy link",
+  copied: "Link copied",
+  copyFailed: "Could not copy. Select the address bar like it is 2010.",
+  shareOnX: "Share on X",
+  shareOnLinkedIn: "Share on LinkedIn",
+  writeYours: "Write your own farewell",
+  loading: "Loading the farewell...",
+} as const;
 
 export const hero = {
   eyebrow: "A farewell party for hand-written code",
@@ -57,34 +118,40 @@ export const hero = {
   quote: "My hands have retired. So has my reduce.",
   subtitle:
     "Register when, where and what was the last line of code you wrote by hand, before AI took over the keyboard. Then share your farewell card with the world.",
-  primaryCta: "Star on GitHub",
-  secondaryCta: "Read the manifesto",
-  comingSoon: "Farewell form coming soon",
+  primaryCta: "Write your farewell",
+  secondaryCta: "Star on GitHub",
+  manifestoCta: "Read the manifesto",
 } as const;
 
 export const howItWorks = {
   title: "How it works",
   steps: [
     {
-      title: "Write your last line",
+      title: "Pick your last line",
       description:
-        "The last line you typed without Copilot, Claude or ChatGPT. Approximate dates are fine: mid 2023 counts.",
+        "Sign in with GitHub and pick the classic closest to the last line you typed without Copilot, Claude or ChatGPT. Approximate dates are fine: mid 2023 counts.",
     },
     {
       title: "Tell us where and why",
       description:
-        "The place, the editor, the reason you retired and a short farewell note. Thirty seconds, tops.",
+        "The place, the editor and the reason you retired, all from a list. Thirty seconds, tops.",
     },
     {
       title: "Share your card",
       description:
-        "Get a farewell card made for social media and let your network pay their respects. Salutes and toasts welcome.",
+        "Your card gets its own page to share on social media. Let your network raise a toast. Salutes welcome.",
     },
   ],
 } as const;
 
-export const examples: { title: string; disclaimer: string; farewells: Farewell[] } = {
+export const examples: {
+  title: string;
+  disclaimer: string;
+  viewFarewell: (login: string) => string;
+  farewells: Farewell[];
+} = {
   title: "Recent farewells",
+  viewFarewell: (login) => `See @${login}'s farewell`,
   disclaimer:
     "Fictional examples. Any resemblance to your own commit history is purely coincidental.",
   farewells: [
@@ -218,7 +285,7 @@ export const faq = {
     {
       question: "What data do you collect?",
       answer:
-        "Nothing yet. When the farewell form arrives, location will be a city at most, and you should never paste secrets in your last line.",
+        "Your GitHub login, avatar and email (from the sign-in), plus the choices on your card. No city, no free text. You can remove your card at any time.",
     },
   ],
 } as const;
@@ -226,7 +293,7 @@ export const faq = {
 export const closingCta = {
   title: "Your last line deserves a proper farewell.",
   description:
-    "The farewell form is being written right now. By AI, obviously. Star the repository to follow along.",
+    "Pick your last line, share your card and join the farewell party. The form was written by AI, obviously.",
 } as const;
 
 export const manifesto = {

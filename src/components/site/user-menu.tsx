@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
@@ -12,6 +13,7 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuLinkItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -62,6 +64,9 @@ export function UserMenu({ user }: { user: MenuUser }) {
           <DropdownMenuLabel className="truncate">{user.name}</DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
+        <DropdownMenuLinkItem closeOnClick render={<Link href="/farewell" />}>
+          {auth.yourFarewell}
+        </DropdownMenuLinkItem>
         <DropdownMenuItem
           closeOnClick={false}
           disabled={signingOut || refreshing}

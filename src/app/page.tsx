@@ -1,10 +1,10 @@
 import { ArrowRight, Star } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { CodeComment } from "@/components/site/code-comment";
 import { ExternalLink } from "@/components/site/external-link";
-import { FarewellCard } from "@/components/site/farewell-card";
-import { Badge } from "@/components/ui/badge";
+import { RecentFarewells, RecentFarewellsSkeleton } from "@/components/site/recent-farewells";
 import { buttonVariants } from "@/components/ui/button";
 import {
   closingCta,
@@ -25,11 +25,22 @@ function SectionTitle({ id, children }: { id: string; children: React.ReactNode 
   );
 }
 
-function StarOnGitHub({ size = "lg" }: { size?: "lg" | "default" }) {
+type CtaSize = { size?: "lg" | "default" };
+
+function WriteYourFarewell({ size = "lg" }: CtaSize) {
   return (
-    <ExternalLink href={links.repo} className={buttonVariants({ size })}>
-      <Star />
+    <Link href="/farewell" className={buttonVariants({ size })}>
       {hero.primaryCta}
+      <ArrowRight />
+    </Link>
+  );
+}
+
+function StarOnGitHub({ size = "lg" }: CtaSize) {
+  return (
+    <ExternalLink href={links.repo} className={buttonVariants({ variant: "outline", size })}>
+      <Star />
+      {hero.secondaryCta}
     </ExternalLink>
   );
 }
@@ -38,9 +49,6 @@ export default function Home() {
   return (
     <main>
       <section className="mx-auto flex w-full max-w-5xl flex-col items-center gap-6 px-6 pt-20 pb-16 text-center sm:pt-28">
-        <Badge variant="outline" className="font-mono tracking-widest uppercase">
-          {hero.comingSoon}
-        </Badge>
         <p className="font-mono text-sm text-muted-foreground">{hero.eyebrow}</p>
         <h1 className="font-heading text-4xl font-bold tracking-tight sm:text-6xl">
           {hero.title}
@@ -51,12 +59,12 @@ export default function Home() {
         <CodeComment className="text-sm">{hero.quote}</CodeComment>
         <p className="max-w-2xl text-lg text-muted-foreground">{hero.subtitle}</p>
         <div className="flex flex-wrap justify-center gap-3">
+          <WriteYourFarewell />
           <StarOnGitHub />
-          <Link href="/manifesto" className={buttonVariants({ variant: "outline", size: "lg" })}>
-            {hero.secondaryCta}
-            <ArrowRight />
-          </Link>
         </div>
+        <Link href="/manifesto" className={buttonVariants({ variant: "link" })}>
+          {hero.manifestoCta}
+        </Link>
         <p className="font-mono text-xs text-muted-foreground">{site.hashtag}</p>
       </section>
 
@@ -80,17 +88,10 @@ export default function Home() {
         aria-labelledby="recent-farewells"
         className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 py-16"
       >
-        <div className="flex flex-col gap-2">
-          <SectionTitle id="recent-farewells">{examples.title}</SectionTitle>
-          <p className="text-sm text-muted-foreground">{examples.disclaimer}</p>
-        </div>
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {examples.farewells.map((farewell) => (
-            <li key={farewell.handle}>
-              <FarewellCard farewell={farewell} />
-            </li>
-          ))}
-        </ul>
+        <SectionTitle id="recent-farewells">{examples.title}</SectionTitle>
+        <Suspense fallback={<RecentFarewellsSkeleton />}>
+          <RecentFarewells />
+        </Suspense>
       </section>
 
       <section
@@ -126,7 +127,10 @@ export default function Home() {
       >
         <SectionTitle id="closing">{closingCta.title}</SectionTitle>
         <p className="max-w-xl text-muted-foreground">{closingCta.description}</p>
-        <StarOnGitHub size="default" />
+        <div className="flex flex-wrap justify-center gap-3">
+          <WriteYourFarewell size="default" />
+          <StarOnGitHub size="default" />
+        </div>
       </section>
     </main>
   );

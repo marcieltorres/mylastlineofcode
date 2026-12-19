@@ -1,27 +1,10 @@
-import { unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
 
 import { isAuthConfigured, isDevLoginEnabled, isGitHubConfigured } from "@/auth/env";
-import { getAuth, getSession } from "@/auth/server";
+import { readSession } from "@/auth/session";
 
 import { SignInButton } from "./sign-in-button";
 import { UserMenu } from "./user-menu";
-
-async function readSession() {
-  // Configuration errors throw here, outside the fallback, so a broken deploy fails loudly.
-  getAuth();
-  try {
-    return await getSession();
-  } catch (error) {
-    unstable_rethrow(error);
-    // Message only: driver errors can carry connection details.
-    console.error(
-      "Could not read the session; showing the sign-in button instead.",
-      error instanceof Error ? error.message : String(error),
-    );
-    return null;
-  }
-}
 
 /** Header slot: sign-in when signed out, the account menu when signed in, nothing without auth. */
 export async function UserSlot() {

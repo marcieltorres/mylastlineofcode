@@ -8,6 +8,13 @@
       "when": 1797696525274,
       "tag": "0000_auth_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797699497128,
+      "tag": "0001_farewells",
+      "breakpoints": true
     }
   ]
 }

@@ -18,6 +18,7 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuLinkItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -139,6 +140,7 @@ export default function DesignPage() {
               <DropdownMenuLabel>@regex_reluctant</DropdownMenuLabel>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
+            <DropdownMenuLinkItem href="#">Visit the farewell</DropdownMenuLinkItem>
             <DropdownMenuItem>Retire gracefully</DropdownMenuItem>
             <DropdownMenuItem variant="destructive">Delete the last line</DropdownMenuItem>
           </DropdownMenuContent>

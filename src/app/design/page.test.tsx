@@ -48,6 +48,10 @@ describe("DesignPage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
 
     expect(await screen.findByRole("menuitem", { name: "Retire gracefully" })).toBeInTheDocument();
+    expect(screen.getByRole("menuitem", { name: "Visit the farewell" })).toHaveAttribute(
+      "href",
+      "#",
+    );
     expect(
       screen.getByText("@regex_reluctant", { selector: "[data-slot=dropdown-menu-label]" }),
     ).toBeInTheDocument();
