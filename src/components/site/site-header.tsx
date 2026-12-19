@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { links, nav, site } from "@/content/site";
 
 import { ExternalLink } from "./external-link";
 import { GitHubIcon } from "./github-icon";
+import { UserSlot, UserSlotFallback } from "./user-slot";
 
 export function SiteHeader() {
   return (
@@ -29,6 +31,9 @@ export function SiteHeader() {
           >
             <GitHubIcon className="size-4" />
           </ExternalLink>
+          <Suspense fallback={<UserSlotFallback />}>
+            <UserSlot />
+          </Suspense>
         </nav>
       </div>
     </header>

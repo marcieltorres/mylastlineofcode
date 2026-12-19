@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,6 +12,15 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export const metadata: Metadata = {
   title: "Design system | MyLastLineOfCode",
@@ -105,6 +115,34 @@ export default function DesignPage() {
             </Badge>
           ))}
         </div>
+      </Section>
+
+      <Section title="Avatar">
+        <div className="flex items-center gap-3">
+          {(["sm", "default", "lg"] as const).map((size) => (
+            <Avatar key={size} size={size}>
+              <AvatarFallback>RR</AvatarFallback>
+            </Avatar>
+          ))}
+          <Avatar size="lg">
+            <AvatarImage src="/favicon.ico" alt="Avatar with image" />
+            <AvatarFallback>IM</AvatarFallback>
+          </Avatar>
+        </div>
+      </Section>
+
+      <Section title="Dropdown menu">
+        <DropdownMenu>
+          <DropdownMenuTrigger render={<Button variant="outline" />}>Open menu</DropdownMenuTrigger>
+          <DropdownMenuContent className="w-48">
+            <DropdownMenuGroup>
+              <DropdownMenuLabel>@regex_reluctant</DropdownMenuLabel>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem>Retire gracefully</DropdownMenuItem>
+            <DropdownMenuItem variant="destructive">Delete the last line</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </Section>
 
       <Section title="Card">

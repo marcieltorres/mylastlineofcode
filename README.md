@@ -57,21 +57,24 @@ Copy [.env.example](.env.example) to `.env.local` and fill it in. Never commit r
 
 ```sh
 cp .env.example .env.local
+openssl rand -base64 32   # paste the output into BETTER_AUTH_SECRET in .env.local
 pnpm install
 pnpm db:up        # local Postgres in Docker
 pnpm db:migrate   # create the tables
 pnpm dev          # http://localhost:3000
 ```
 
-No external accounts are needed to run the project locally.
+No external accounts are needed to run the project locally. Without `BETTER_AUTH_SECRET` the site still runs, just without the sign-in button.
 
 ### Local sign-in
 
-Sign-in is not needed for most contributions. To test the real GitHub sign-in locally:
+With `BETTER_AUTH_SECRET` set and the Docker database migrated, click **Sign in as dev user** in the header. It signs you in as a fictional `dev_user`, no GitHub OAuth App needed. This development sign-in only exists with `pnpm dev` (`NODE_ENV=development`), never on Vercel (previews or production), and disappears as soon as GitHub credentials are configured.
+
+To test the real GitHub sign-in locally (optional):
 
 1. Create a GitHub OAuth App (Settings, Developer settings, OAuth Apps, New OAuth App) with homepage `http://localhost:3000` and callback URL `http://localhost:3000/api/auth/callback/github`.
 2. Generate a client secret and put the client ID and secret in `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in `.env.local`.
-3. Set `BETTER_AUTH_SECRET` (`openssl rand -base64 32`) and restart `pnpm dev`. `http://localhost:3000/api/auth/ok` should answer `{"ok":true}`.
+3. Restart `pnpm dev` and click **Sign in with GitHub**. The dev sign-in is hidden while these are set.
 
 ### Commands
 
