@@ -397,3 +397,14 @@ export const findReason = indexById(reasons);
 export function lineText(line: CatalogLine) {
   return line.segments.map((segment) => segment.text).join("");
 }
+
+/** Unique languages, in catalog order. */
+export const languages = [...new Set(lines.map((line) => line.language))];
+
+export function isLanguage(value: string) {
+  return languages.includes(value);
+}
+
+export function lineIdsByLanguage(language: string) {
+  return lines.filter((line) => line.language === language).map((line) => line.id);
+}

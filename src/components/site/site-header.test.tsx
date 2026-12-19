@@ -16,6 +16,7 @@ describe("SiteHeader", () => {
 
     const nav = within(screen.getByRole("navigation", { name: "Main" }));
     expect(nav.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+    expect(nav.getByRole("link", { name: "Wall" })).toHaveAttribute("href", "/wall");
     expect(nav.getByRole("link", { name: "Manifesto" })).toHaveAttribute("href", "/manifesto");
   });
 

@@ -8,6 +8,9 @@ import {
   findPlace,
   findReason,
   FIRST_YEAR,
+  isLanguage,
+  languages,
+  lineIdsByLanguage,
   lines,
   lineText,
   MAX_LINE_LENGTH,
@@ -71,5 +74,28 @@ describe("farewell options", () => {
 
   it("joins the segments into the plain line text", () => {
     expect(lineText(findLine("js-console-log-here")!)).toBe('console.log("here");');
+  });
+
+  it("lists each language once, in catalog order", () => {
+    expect(new Set(languages).size).toBe(languages.length);
+    expect(languages.slice(0, 3)).toEqual(["JavaScript", "TypeScript", "Python"]);
+    expect(languages).toEqual(
+      lines.map((line) => line.language).filter((l, i, all) => all.indexOf(l) === i),
+    );
+  });
+
+  it("recognizes only catalog languages", () => {
+    for (const language of languages) expect(isLanguage(language)).toBe(true);
+    expect(isLanguage("javascript")).toBe(false);
+    expect(isLanguage("COBOL")).toBe(false);
+    expect(isLanguage("")).toBe(false);
+  });
+
+  it("maps every line to exactly one language", () => {
+    const ids = languages.flatMap(lineIdsByLanguage);
+
+    expect(ids.toSorted()).toEqual(lines.map((line) => line.id).toSorted());
+    expect(lineIdsByLanguage("TypeScript")).toEqual(["ts-as-any", "ts-ts-ignore"]);
+    expect(lineIdsByLanguage("COBOL")).toEqual([]);
   });
 });

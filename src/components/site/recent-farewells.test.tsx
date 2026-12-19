@@ -3,11 +3,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { examples } from "@/content/site";
 
-import { ExampleFarewells, RecentFarewells, RecentFarewellsSkeleton } from "./recent-farewells";
+import { ExampleFarewells, RecentFarewells } from "./recent-farewells";
 
-const mocks = vi.hoisted(() => ({ listRecentFarewells: vi.fn() }));
+const mocks = vi.hoisted(() => ({ listFarewells: vi.fn() }));
 
-vi.mock("@/farewells/queries", () => ({ listRecentFarewells: mocks.listRecentFarewells }));
+vi.mock("@/farewells/queries", () => ({ listFarewells: mocks.listFarewells }));
 vi.mock("next/server", () => ({ connection: vi.fn(async () => {}) }));
 
 function expectExamples() {
@@ -25,36 +25,29 @@ describe("ExampleFarewells", () => {
   });
 });
 
-describe("RecentFarewellsSkeleton", () => {
-  it("renders hidden card-sized placeholders", () => {
-    const { container } = render(<RecentFarewellsSkeleton />);
-
-    expect(container.firstChild).toHaveAttribute("aria-hidden", "true");
-    expect(container.firstChild?.childNodes).toHaveLength(3);
-  });
-});
-
 describe("RecentFarewells", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
   it("falls back to the examples when there are no cards yet", async () => {
-    mocks.listRecentFarewells.mockResolvedValue([]);
+    mocks.listFarewells.mockResolvedValue([]);
     render(await RecentFarewells());
 
     expectExamples();
+    expect(mocks.listFarewells).toHaveBeenCalledWith({ limit: 6 });
+    expect(screen.queryByRole("link", { name: examples.seeAll })).not.toBeInTheDocument();
   });
 
   it("falls back to the examples and logs only the message on errors", async () => {
     const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
-    mocks.listRecentFarewells.mockRejectedValue(new Error("database is down"));
+    mocks.listFarewells.mockRejectedValue(new Error("database is down"));
     render(await RecentFarewells());
 
     expectExamples();
     expect(consoleError).toHaveBeenCalledWith(expect.any(String), "database is down");
 
-    mocks.listRecentFarewells.mockRejectedValue("offline");
+    mocks.listFarewells.mockRejectedValue("offline");
     await RecentFarewells();
     expect(consoleError).toHaveBeenLastCalledWith(expect.any(String), "offline");
     consoleError.mockRestore();
@@ -64,13 +57,13 @@ describe("RecentFarewells", () => {
     const redirect = Object.assign(new Error("NEXT_REDIRECT"), {
       digest: "NEXT_REDIRECT;replace;/;307;",
     });
-    mocks.listRecentFarewells.mockRejectedValue(redirect);
+    mocks.listFarewells.mockRejectedValue(redirect);
 
     await expect(RecentFarewells()).rejects.toBe(redirect);
   });
 
   it("shows real cards linking to their pages, without the fiction disclaimer", async () => {
-    mocks.listRecentFarewells.mockResolvedValue([
+    mocks.listFarewells.mockResolvedValue([
       {
         id: "card-1",
         login: "octocat",
@@ -85,5 +78,6 @@ describe("RecentFarewells", () => {
     );
     expect(screen.getByText("@octocat")).toBeInTheDocument();
     expect(screen.queryByText(examples.disclaimer)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: examples.seeAll })).toHaveAttribute("href", "/wall");
   });
 });

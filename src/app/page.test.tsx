@@ -5,8 +5,10 @@ import { examples, faq, hero, howItWorks, links } from "@/content/site";
 
 import Home from "./page";
 
+vi.mock("@/components/site/farewell-grid", () => ({
+  FarewellsSkeleton: () => <p>skeleton</p>,
+}));
 vi.mock("@/components/site/recent-farewells", () => ({
-  RecentFarewellsSkeleton: () => <p>skeleton</p>,
   RecentFarewells: () => <p>recent farewells</p>,
 }));
 

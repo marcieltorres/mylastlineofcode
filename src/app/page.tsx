@@ -4,7 +4,8 @@ import { Suspense } from "react";
 
 import { CodeComment } from "@/components/site/code-comment";
 import { ExternalLink } from "@/components/site/external-link";
-import { RecentFarewells, RecentFarewellsSkeleton } from "@/components/site/recent-farewells";
+import { FarewellsSkeleton } from "@/components/site/farewell-grid";
+import { RecentFarewells } from "@/components/site/recent-farewells";
 import { buttonVariants } from "@/components/ui/button";
 import {
   closingCta,
@@ -89,7 +90,7 @@ export default function Home() {
         className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 py-16"
       >
         <SectionTitle id="recent-farewells">{examples.title}</SectionTitle>
-        <Suspense fallback={<RecentFarewellsSkeleton />}>
+        <Suspense fallback={<FarewellsSkeleton />}>
           <RecentFarewells />
         </Suspense>
       </section>

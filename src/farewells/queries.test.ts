@@ -8,7 +8,7 @@ import {
   FAREWELLS_TAG,
   getFarewellByLogin,
   getFarewellByUserId,
-  listRecentFarewells,
+  listFarewells,
   upsertFarewell,
 } from "./queries";
 import type { FarewellInput } from "./validation";
@@ -26,6 +26,7 @@ vi.mock("drizzle-orm", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   eq: (column: unknown, value: unknown) => ({ eq: [column, value] }),
   desc: (column: unknown) => ({ desc: column }),
+  inArray: (column: unknown, values: unknown) => ({ inArray: [column, values] }),
 }));
 vi.mock("@/db", () => {
   const builder: object = new Proxy(
@@ -148,7 +149,7 @@ describe("farewell queries", () => {
     });
   });
 
-  describe("listRecentFarewells", () => {
+  describe("listFarewells", () => {
     it("lists the newest cards, skipping retired ids, and tags the cache", async () => {
       mocks.result = [
         { ...choices, id: "card-1", userId: "u-card-1", login: "first" },
@@ -156,7 +157,7 @@ describe("farewell queries", () => {
         { ...choices, id: "card-3", userId: "u-card-3", login: "second" },
       ];
 
-      const entries = await listRecentFarewells();
+      const entries = await listFarewells({ limit: 6 });
 
       expect(entries.map((entry) => [entry.id, entry.login])).toEqual([
         ["card-1", "first"],
@@ -168,15 +169,32 @@ describe("farewell queries", () => {
         ["select", [expect.objectContaining({ lineId: farewell.lineId, login: user.name })]],
         ["from", [farewell]],
         ["innerJoin", [user, { eq: [farewell.userId, user.id] }]],
-        ["orderBy", [{ desc: farewell.createdAt }]],
+        ["where", [undefined]],
+        ["orderBy", [{ desc: farewell.createdAt }, { desc: farewell.id }]],
         ["limit", [6]],
       ]);
     });
 
-    it("accepts a custom limit", async () => {
-      await listRecentFarewells(3);
+    it("filters by the catalog line ids of a language", async () => {
+      await listFarewells({ language: "TypeScript", limit: 25 });
 
-      expect(calls().at(-1)).toEqual(["limit", [3]]);
+      expect(calls()).toContainEqual([
+        "where",
+        [{ inArray: [farewell.lineId, ["ts-as-any", "ts-ts-ignore"]] }],
+      ]);
+      expect(calls().at(-1)).toEqual(["limit", [25]]);
+    });
+
+    it("returns nothing for a language outside the catalog, before the cache and the database", async () => {
+      expect(await listFarewells({ language: "COBOL", limit: 6 })).toEqual([]);
+      expect(calls()).toEqual([]);
+      expect(mocks.cacheTag).not.toHaveBeenCalled();
+    });
+
+    it("does not filter for a null language", async () => {
+      await listFarewells({ language: null, limit: 6 });
+
+      expect(calls()).toContainEqual(["where", [undefined]]);
     });
   });
 
