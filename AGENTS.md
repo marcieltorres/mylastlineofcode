@@ -63,6 +63,9 @@ CI (`.github/workflows/ci.yml`, reused by the other workflows) runs lint, format
 - Text and background token pairs must meet WCAG AA contrast (4.5:1) in both modes.
 - Compose classes with `cn` (re-exported from `@/lib/utils`).
 - `/design` is the internal visual reference (not indexed). Update it when adding tokens or base components.
+- All user-facing copy lives in `src/content/site.ts` (English for now, ready for i18n). Do not hardcode text in components.
+- Example farewells and quotes must be fictional and clearly satirical: invented handles, never real people or real brand mascots.
+- Site components live in `src/components/site`; external links use `ExternalLink` (`target="_blank"` + `rel="noopener noreferrer"`).
 
 ## Security Guardrails
 

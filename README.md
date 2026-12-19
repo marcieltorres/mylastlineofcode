@@ -3,7 +3,7 @@
 ![Status: work in progress](https://img.shields.io/badge/status-work%20in%20progress-orange)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
-**Live at [mylastlineofcode.vercel.app](https://mylastlineofcode.vercel.app)**
+**Live at [mylastlineofcode.vercel.app](https://mylastlineofcode.vercel.app) | [Read the manifesto](https://mylastlineofcode.vercel.app/manifesto)**
 
 > _"My hands have retired. So has my `reduce`."_
 

@@ -39,7 +39,7 @@ const badgeVariants = ["default", "secondary", "outline", "destructive"] as cons
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="font-heading text-muted-foreground text-sm tracking-widest uppercase">
+      <h2 className="font-heading text-sm tracking-widest text-muted-foreground uppercase">
         {title}
       </h2>
       {children}
@@ -110,14 +110,14 @@ export default function DesignPage() {
       <Section title="Card">
         <Card className="max-w-md">
           <CardHeader>
-            <CardTitle>@octocat</CardTitle>
+            <CardTitle>@regex_reluctant</CardTitle>
             <CardDescription>Mid 2023, office in Sao Paulo, 11:47 PM, third coffee</CardDescription>
             <CardAction>
               <Badge variant="secondary">JavaScript</Badge>
             </CardAction>
           </CardHeader>
           <CardContent>
-            <pre className="bg-muted overflow-x-auto rounded-md p-3 font-mono text-sm">
+            <pre className="overflow-x-auto rounded-md bg-muted p-3 font-mono text-sm">
               <code>
                 <span className="text-syntax-function">console</span>.
                 <span className="text-syntax-function">log</span>(
@@ -126,7 +126,7 @@ export default function DesignPage() {
               </code>
             </pre>
           </CardContent>
-          <CardFooter className="text-muted-foreground border-t py-3">
+          <CardFooter className="border-t py-3 text-muted-foreground">
             Reason: Copilot suggested it and I accepted
           </CardFooter>
         </Card>
