@@ -5,8 +5,8 @@ Instructions for AI coding agents working in this repository. Keep changes small
 ## Project Overview
 
 - MyLastLineOfCode: a humorous farewell wall where devs share the last line of code they wrote by hand before AI took over.
-- Stack: Next.js 16 (App Router) + TypeScript, Tailwind CSS 4, Vitest + Testing Library, pnpm, Node 26, hosted on Vercel.
-- Planned: Supabase (Postgres + GitHub OAuth), Shiki, dynamic OG images, i18n (EN + PT-BR).
+- Stack: Next.js 16 (App Router) + TypeScript, Tailwind CSS 4 + shadcn/ui, PostgreSQL with Drizzle ORM (Docker locally, Neon on preview/production), Vitest + Testing Library, pnpm, Node 26, hosted on Vercel.
+- Planned: Better Auth (GitHub sign-in), Shiki, dynamic OG images, i18n (EN + PT-BR).
 - Application code lives in `src/`; tests sit next to the code as `*.test.ts(x)`.
 - Tone: nostalgia and self-irony. Use _retirement / farewell / end of an era_ vocabulary; avoid death vocabulary (RIP, tombstone, funeral, mourning).
 

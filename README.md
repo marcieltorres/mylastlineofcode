@@ -28,14 +28,15 @@ Not a single line in this repository was written by hand. Yes, we see the irony.
 ## Technology and Resources
 
 - [Node.js 26](https://nodejs.org/) - **pre-requisite**
-- [Docker](https://www.docker.com/get-started) + [Docker Compose](https://docs.docker.com/compose/) - **pre-requisite** (local Postgres)
 - [pnpm](https://pnpm.io/) - **pre-requisite**
+- [Docker](https://www.docker.com/get-started) + [Docker Compose](https://docs.docker.com/compose/) - **pre-requisite** (local Postgres)
 - [Next.js](https://nextjs.org/) (App Router) + [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS](https://tailwindcss.com/)
+- [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/) ([Base UI](https://base-ui.com/) primitives)
+- [PostgreSQL](https://www.postgresql.org/) - Docker locally, [Neon](https://neon.tech/) on preview and production
+- [Drizzle ORM](https://orm.drizzle.team/) + [Drizzle Kit](https://orm.drizzle.team/docs/kit-overview) - schema, queries and migrations
 - [Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/)
 - [ESLint](https://eslint.org/) + [Prettier](https://prettier.io/)
-- [Postgres](https://www.postgresql.org/) ([Neon](https://neon.tech/) in production, Docker locally) + [Drizzle ORM](https://orm.drizzle.team/)
-- [Vercel](https://vercel.com/) for hosting
+- [Vercel](https://vercel.com/) - hosting, deployed by GitHub Actions
 
 ## How to install, run and test
 
