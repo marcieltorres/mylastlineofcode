@@ -54,6 +54,16 @@ CI (`.github/workflows/ci.yml`, reused by the other workflows) runs lint, format
 - Add or update tests with behavior changes. The coverage gate in `vitest.config.mts` requires 100%.
 - No emoji in markdown files.
 
+## UI And Design System
+
+- Design system: [shadcn/ui](https://ui.shadcn.com/) (`base-nova` style, Base UI primitives), configured in `components.json`.
+- Base components live in `src/components/ui` and are added with `pnpm dlx shadcn@latest add <component>`; run `pnpm format` afterwards. Edit them freely: they are our code.
+- Theme tokens live in `src/app/globals.css` as CSS variables (light by default, dark via `prefers-color-scheme`). Always use tokens (`bg-background`, `text-muted-foreground`, `text-syntax-keyword`...), never raw colors.
+- Visual direction: late-night terminal / code editor. Geist for body text, Geist Mono for headings (`font-heading`) and code.
+- Text and background token pairs must meet WCAG AA contrast (4.5:1) in both modes.
+- Compose classes with `cn` (re-exported from `@/lib/utils`).
+- `/design` is the internal visual reference (not indexed). Update it when adding tokens or base components.
+
 ## Security Guardrails
 
 - Do not commit real secrets, tokens, credentials, private keys, or `.env` files (`.env.local`, `.vercel/` are ignored; only an `.env.example` without values may be committed).

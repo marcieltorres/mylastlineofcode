@@ -1,0 +1,136 @@
+import type { Metadata } from "next";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+export const metadata: Metadata = {
+  title: "Design system | MyLastLineOfCode",
+  robots: { index: false, follow: false },
+};
+
+const colorTokens = [
+  "background",
+  "foreground",
+  "card",
+  "primary",
+  "secondary",
+  "muted",
+  "muted-foreground",
+  "accent",
+  "destructive",
+  "border",
+] as const;
+
+const syntaxTokens = ["keyword", "string", "function", "number", "comment"] as const;
+
+const buttonVariants = ["default", "secondary", "outline", "ghost", "destructive", "link"] as const;
+
+const badgeVariants = ["default", "secondary", "outline", "destructive"] as const;
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="flex flex-col gap-4">
+      <h2 className="font-heading text-muted-foreground text-sm tracking-widest uppercase">
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+export default function DesignPage() {
+  return (
+    <main className="mx-auto flex w-full max-w-4xl flex-col gap-12 px-6 py-16">
+      <header className="flex flex-col gap-2">
+        <h1 className="font-heading text-3xl font-bold">Design system</h1>
+        <p className="text-muted-foreground">
+          Internal reference for tokens and base components. Light and dark follow your system.
+        </p>
+      </header>
+
+      <Section title="Colors">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+          {colorTokens.map((token) => (
+            <li key={token} className="flex flex-col gap-2">
+              <span
+                className="h-12 rounded-md border"
+                style={{ backgroundColor: `var(--${token})` }}
+              />
+              <code className="font-mono text-xs">--{token}</code>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title="Syntax">
+        <ul className="flex flex-wrap gap-4 font-mono text-sm">
+          {syntaxTokens.map((token) => (
+            <li key={token} style={{ color: `var(--syntax-${token})` }}>
+              --syntax-{token}
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title="Typography">
+        <p className="font-heading text-2xl font-bold">Heading: Geist Mono</p>
+        <p>Body: Geist. My hands have retired. So has my reduce.</p>
+        <p className="font-mono text-sm">Code: Geist Mono</p>
+      </Section>
+
+      <Section title="Buttons">
+        <div className="flex flex-wrap gap-3">
+          {buttonVariants.map((variant) => (
+            <Button key={variant} variant={variant}>
+              {variant}
+            </Button>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Badges">
+        <div className="flex flex-wrap gap-3">
+          {badgeVariants.map((variant) => (
+            <Badge key={variant} variant={variant}>
+              {variant}
+            </Badge>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Card">
+        <Card className="max-w-md">
+          <CardHeader>
+            <CardTitle>@octocat</CardTitle>
+            <CardDescription>Mid 2023, office in Sao Paulo, 11:47 PM, third coffee</CardDescription>
+            <CardAction>
+              <Badge variant="secondary">JavaScript</Badge>
+            </CardAction>
+          </CardHeader>
+          <CardContent>
+            <pre className="bg-muted overflow-x-auto rounded-md p-3 font-mono text-sm">
+              <code>
+                <span className="text-syntax-function">console</span>.
+                <span className="text-syntax-function">log</span>(
+                <span className="text-syntax-string">&quot;here&quot;</span>);{" "}
+                <span className="text-syntax-comment">{"// the last one"}</span>
+              </code>
+            </pre>
+          </CardContent>
+          <CardFooter className="text-muted-foreground border-t py-3">
+            Reason: Copilot suggested it and I accepted
+          </CardFooter>
+        </Card>
+      </Section>
+    </main>
+  );
+}
