@@ -54,10 +54,23 @@ describe("createAuthOptions", () => {
   it("registers GitHub with the configured credentials", async () => {
     const { createAuthOptions } = await import("./server");
 
-    expect(createAuthOptions(env).socialProviders?.github).toEqual({
+    expect(createAuthOptions(env).socialProviders?.github).toMatchObject({
       clientId: "client-id",
       clientSecret: "client-secret",
+      overrideUserInfoOnSignIn: true,
     });
+  });
+
+  it("stores the GitHub login as the user name, even when the profile has a name", async () => {
+    const { createAuthOptions } = await import("./server");
+    const github = createAuthOptions(env).socialProviders?.github;
+
+    const mapped = await github?.mapProfileToUser?.({
+      login: "regex_reluctant",
+      name: "Regex Reluctant",
+    } as Parameters<NonNullable<NonNullable<typeof github>["mapProfileToUser"]>>[0]);
+
+    expect(mapped).toEqual({ name: "regex_reluctant" });
   });
 
   it("registers no social provider without GitHub credentials", async () => {

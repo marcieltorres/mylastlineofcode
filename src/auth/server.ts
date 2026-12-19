@@ -24,7 +24,15 @@ export function createAuthOptions(env: AuthEnv) {
     secret: env.secret,
     baseURL: env.baseURL,
     trustedOrigins,
-    socialProviders: env.github && { github: env.github },
+    socialProviders: env.github && {
+      github: {
+        ...env.github,
+        // `user.name` holds the GitHub login (the public @handle), refreshed on every sign-in
+        // so renames on GitHub are picked up.
+        mapProfileToUser: (profile) => ({ name: profile.login }),
+        overrideUserInfoOnSignIn: true,
+      },
+    },
     plugins: [
       ...(env.oauthProxySecret
         ? [oAuthProxy({ productionURL: site.url, secret: env.oauthProxySecret })]
