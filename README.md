@@ -1,4 +1,4 @@
-# MyLastLineOfCode ⌨️🫡
+# MyLastLineOfCode
 
 > *"My hands have retired. So has my `reduce`."*
 
@@ -10,7 +10,7 @@ MyLastLineOfCode is a tongue-in-cheek farewell wall: every dev creates a **farew
 
 ## Status
 
-🚧 **Work in progress.** This repository currently holds only the base configuration and docs. The application (Next.js + Supabase) is coming next.
+**Work in progress.** This repository currently holds only the base configuration and docs. The application (Next.js + Supabase) is coming next.
 
 ## Planned stack
 
