@@ -23,7 +23,7 @@ describe("DesignPage", () => {
   it("renders the example farewell card", () => {
     render(<DesignPage />);
 
-    expect(screen.getByText("@octocat")).toBeInTheDocument();
+    expect(screen.getByText("@regex_reluctant")).toBeInTheDocument();
     expect(screen.getByText("Reason: Copilot suggested it and I accepted")).toBeInTheDocument();
   });
 });
