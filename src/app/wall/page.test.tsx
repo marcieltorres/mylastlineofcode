@@ -19,10 +19,12 @@ describe("WallPage", () => {
   });
 
   it("is indexable, with a title, a description and a canonical URL without filters", () => {
-    expect(metadata).toEqual({
+    expect(metadata).toMatchObject({
       title: wall.title,
       description: wall.description,
       alternates: { canonical: "/wall" },
+      openGraph: { title: wall.title, description: wall.description, url: "/wall" },
+      twitter: { title: wall.title, description: wall.description },
     });
   });
 });

@@ -4,12 +4,13 @@ import { Suspense } from "react";
 import { WallFarewells } from "@/components/farewell/wall-farewells";
 import { FarewellsSkeleton } from "@/components/site/farewell-grid";
 import { wall } from "@/content/site";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: wall.title,
   description: wall.description,
-  alternates: { canonical: "/wall" },
-};
+  path: "/wall",
+});
 
 export default function WallPage({ searchParams }: PageProps<"/wall">) {
   return (

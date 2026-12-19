@@ -2,24 +2,19 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { PublicFarewell } from "@/components/farewell/public-farewell";
-import { farewellPage, site } from "@/content/site";
+import { farewellPage } from "@/content/site";
 import { isGitHubLogin } from "@/farewells/login";
+import { pageMetadata } from "@/lib/page-metadata";
 
 export async function generateMetadata({ params }: PageProps<"/u/[login]">): Promise<Metadata> {
   const { login } = await params;
   if (!isGitHubLogin(login)) return {};
-  const title = farewellPage.title(login);
-  const description = farewellPage.description(login);
-  const url = `/u/${login}`;
-  // Metadata merges shallowly: without these, the card inherits the layout's
-  // openGraph and twitter objects, so link previews show the home page.
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: { type: "profile", username: login, siteName: site.name, title, description, url },
-    twitter: { card: "summary", title, description },
-  };
+  return pageMetadata({
+    title: farewellPage.title(login),
+    description: farewellPage.description(login),
+    path: `/u/${login}`,
+    openGraph: { type: "profile", username: login },
+  });
 }
 
 export default function FarewellCardPage({ params }: PageProps<"/u/[login]">) {

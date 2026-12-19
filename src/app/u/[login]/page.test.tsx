@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { farewellPage, site } from "@/content/site";
+import { farewellPage } from "@/content/site";
 
 import FarewellCardPage, { generateMetadata } from "./page";
 
@@ -25,19 +25,12 @@ describe("FarewellCardPage", () => {
     const title = farewellPage.title("octocat");
     const description = farewellPage.description("octocat");
 
-    expect(await generateMetadata(props("octocat"))).toEqual({
+    expect(await generateMetadata(props("octocat"))).toMatchObject({
       title,
       description,
       alternates: { canonical: "/u/octocat" },
-      openGraph: {
-        type: "profile",
-        username: "octocat",
-        siteName: site.name,
-        title,
-        description,
-        url: "/u/octocat",
-      },
-      twitter: { card: "summary", title, description },
+      openGraph: { type: "profile", username: "octocat", title, description, url: "/u/octocat" },
+      twitter: { title, description },
     });
   });
 

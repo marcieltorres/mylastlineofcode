@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { manifesto } from "@/content/site";
 
-import ManifestoPage from "./page";
+import ManifestoPage, { metadata } from "./page";
 
 describe("ManifestoPage", () => {
   it("renders the title and the satire disclaimer", () => {
@@ -30,5 +30,15 @@ describe("ManifestoPage", () => {
     expect(
       screen.getByRole("heading", { level: 2, name: manifesto.apeCoding.title }),
     ).toBeInTheDocument();
+  });
+
+  it("has its own canonical URL and link preview", () => {
+    expect(metadata).toMatchObject({
+      title: manifesto.title,
+      description: manifesto.stagesTitle,
+      alternates: { canonical: "/manifesto" },
+      openGraph: { title: manifesto.title, description: manifesto.stagesTitle, url: "/manifesto" },
+      twitter: { title: manifesto.title, description: manifesto.stagesTitle },
+    });
   });
 });
