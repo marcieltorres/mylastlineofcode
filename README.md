@@ -17,6 +17,12 @@ This is a **satire / humor project**. It is not a statement against AI, nor a se
 
 Any example cards shown on the site are fictional. They do not represent or quote real people.
 
+## Made by AI
+
+Fittingly, this entire project was created and is maintained with AI. The author's hands are officially retired: they now only type prompts, approve pull requests and hold coffee.
+
+Not a single line in this repository was written by hand. Yes, we see the irony.
+
 ## Planned stack
 
 - [Next.js](https://nextjs.org/) (App Router) + [TypeScript](https://www.typescriptlang.org/)
