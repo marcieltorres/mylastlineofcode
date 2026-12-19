@@ -46,6 +46,15 @@ CI (`.github/workflows/ci.yml`, reused by the other workflows) runs lint, format
 - Do not deploy manually or run the Vercel CLI with a personal token on behalf of the project.
 - Vercel secrets live in the `preview` and `production` GitHub environments, never in repository-level secrets. Never use `pull_request_target`.
 
+## Database
+
+- Postgres on Neon (via the Vercel Marketplace) with Drizzle ORM. Client in `src/db/index.ts` (`getDb()`), tables in `src/db/schema.ts`, migrations in `drizzle/`.
+- Neon branches: `main` is production, `preview` is shared by preview deploys and local development. Never point `.env.local` at production.
+- Change the schema, then run `pnpm db:generate` and commit the generated migration. Never edit a migration that was already applied; create a new one.
+- Migrations run in CI (`pull_request.yml` against `preview`, `deploy.yml` against `main`) before the build, using the `DATABASE_URL` secret of each GitHub environment. Do not run migrations against production from a local machine.
+- Tests must not depend on a real database.
+- `vercel install` / `vercel link` may append `.env*` to `.gitignore`; revert it (it would ignore `.env.example`).
+
 ## Coding Standards
 
 - TypeScript with strict typing; avoid `any`.

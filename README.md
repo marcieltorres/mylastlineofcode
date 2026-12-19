@@ -33,26 +33,40 @@ Not a single line in this repository was written by hand. Yes, we see the irony.
 - [Tailwind CSS](https://tailwindcss.com/)
 - [Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/)
 - [ESLint](https://eslint.org/) + [Prettier](https://prettier.io/)
+- [Neon](https://neon.tech/) (Postgres) + [Drizzle ORM](https://orm.drizzle.team/)
 - [Vercel](https://vercel.com/) for hosting
 
 ## How to install, run and test
 
-| Command       | Script               | Description                            |
-| ------------- | -------------------- | -------------------------------------- |
-| install       | `pnpm install`       | install dependencies                   |
-| run           | `pnpm dev`           | run the dev server on `localhost:3000` |
-| lint          | `pnpm lint`          | static code analysis with ESLint       |
-| lint/fix      | `pnpm lint:fix`      | fix ESLint issues                      |
-| format        | `pnpm format`        | format files with Prettier             |
-| format/check  | `pnpm format:check`  | check formatting                       |
-| typecheck     | `pnpm typecheck`     | type-check with TypeScript             |
-| tests         | `pnpm test`          | run the tests                          |
-| test/coverage | `pnpm test:coverage` | run the tests with the coverage gate   |
-| build         | `pnpm build`         | production build                       |
+### Environment variables
+
+Copy [.env.example](.env.example) to `.env.local` and fill it in. Never commit real values.
+
+| Variable       | Description                                                                           | Required |
+| -------------- | ------------------------------------------------------------------------------------- | -------- |
+| `DATABASE_URL` | Neon Postgres connection string. Locally, use the `preview` branch, never production. | Yes      |
+
+### Commands
+
+| Command       | Script               | Description                             |
+| ------------- | -------------------- | --------------------------------------- |
+| install       | `pnpm install`       | install dependencies                    |
+| run           | `pnpm dev`           | run the dev server on `localhost:3000`  |
+| lint          | `pnpm lint`          | static code analysis with ESLint        |
+| lint/fix      | `pnpm lint:fix`      | fix ESLint issues                       |
+| format        | `pnpm format`        | format files with Prettier              |
+| format/check  | `pnpm format:check`  | check formatting                        |
+| typecheck     | `pnpm typecheck`     | type-check with TypeScript              |
+| tests         | `pnpm test`          | run the tests                           |
+| test/coverage | `pnpm test:coverage` | run the tests with the coverage gate    |
+| build         | `pnpm build`         | production build                        |
+| db/generate   | `pnpm db:generate`   | generate a migration from the schema    |
+| db/migrate    | `pnpm db:migrate`    | apply pending migrations                |
+| db/studio     | `pnpm db:studio`     | browse the database with Drizzle Studio |
 
 ## Deploy
 
-The app is deployed to [Vercel](https://vercel.com/) by GitHub Actions, never by Vercel's Git integration (disabled in [vercel.json](vercel.json)). Both deploys only run after CI (lint, format, typecheck, tests and build) passes.
+Pending database migrations run before each deploy (preview: Neon `preview` branch, production: Neon `main` branch). The app is deployed to [Vercel](https://vercel.com/) by GitHub Actions, never by Vercel's Git integration (disabled in [vercel.json](vercel.json)). Both deploys only run after CI (lint, format, typecheck, tests and build) passes.
 
 | Workflow                                               | Trigger                           | Result                                  |
 | ------------------------------------------------------ | --------------------------------- | --------------------------------------- |
