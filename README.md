@@ -34,6 +34,7 @@ Not a single line in this repository was written by hand. Yes, we see the irony.
 - [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/) ([Base UI](https://base-ui.com/) primitives)
 - [PostgreSQL](https://www.postgresql.org/) - Docker locally, [Neon](https://neon.tech/) on preview and production
 - [Drizzle ORM](https://orm.drizzle.team/) + [Drizzle Kit](https://orm.drizzle.team/docs/kit-overview) - schema, queries and migrations
+- [Better Auth](https://www.better-auth.com/) - GitHub sign-in, sessions stored in Postgres
 - [Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/)
 - [ESLint](https://eslint.org/) + [Prettier](https://prettier.io/)
 - [Vercel](https://vercel.com/) - hosting, deployed by GitHub Actions
@@ -44,9 +45,13 @@ Not a single line in this repository was written by hand. Yes, we see the irony.
 
 Copy [.env.example](.env.example) to `.env.local` and fill it in. Never commit real values.
 
-| Variable       | Description                                                                                      | Required |
-| -------------- | ------------------------------------------------------------------------------------------------ | -------- |
-| `DATABASE_URL` | Postgres connection string. Defaults to the local Docker database. Never point it at production. | Yes      |
+| Variable                                    | Description                                                                                                        | Required    |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------- |
+| `DATABASE_URL`                              | Postgres connection string. Defaults to the local Docker database. Never point it at production.                   | Yes         |
+| `BETTER_AUTH_SECRET`                        | Secret that signs sessions. Generate with `openssl rand -base64 32`.                                               | For sign-in |
+| `BETTER_AUTH_URL`                           | Base URL of the app (`http://localhost:3000` locally). Derived from `VERCEL_URL` on previews.                      | For sign-in |
+| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | GitHub OAuth App credentials. Optional locally (the GitHub provider is disabled without them), required on Vercel. | No          |
+| `OAUTH_PROXY_SECRET`                        | Lets previews sign in through production's OAuth App. Production and Preview only, never local.                    | No          |
 
 ### Quick start
 
@@ -59,6 +64,14 @@ pnpm dev          # http://localhost:3000
 ```
 
 No external accounts are needed to run the project locally.
+
+### Local sign-in
+
+Sign-in is not needed for most contributions. To test the real GitHub sign-in locally:
+
+1. Create a GitHub OAuth App (Settings, Developer settings, OAuth Apps, New OAuth App) with homepage `http://localhost:3000` and callback URL `http://localhost:3000/api/auth/callback/github`.
+2. Generate a client secret and put the client ID and secret in `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in `.env.local`.
+3. Set `BETTER_AUTH_SECRET` (`openssl rand -base64 32`) and restart `pnpm dev`. `http://localhost:3000/api/auth/ok` should answer `{"ok":true}`.
 
 ### Commands
 
