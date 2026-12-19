@@ -16,6 +16,7 @@ describe("sitemap", () => {
   it("lists the public pages", () => {
     expect(sitemap().map((entry) => entry.url)).toEqual([
       "https://mylastlineofcode.vercel.app/",
+      "https://mylastlineofcode.vercel.app/wall",
       "https://mylastlineofcode.vercel.app/manifesto",
     ]);
   });

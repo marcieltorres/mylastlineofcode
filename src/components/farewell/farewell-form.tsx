@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import {
   editors,
   FIRST_YEAR,
+  languages,
   lines,
   periods,
   places,
@@ -21,8 +22,6 @@ import { toDraftView, type FarewellChoices } from "@/farewells/view";
 import { cn } from "@/lib/utils";
 
 type Choices = Record<FarewellField, string>;
-
-const languages = [...new Set(lines.map((line) => line.language))];
 
 const initialState: FarewellActionState = {};
 

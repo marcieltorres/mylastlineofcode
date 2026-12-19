@@ -1,6 +1,7 @@
-import { desc, eq, sql } from "drizzle-orm";
+import { desc, eq, inArray, sql } from "drizzle-orm";
 import { cacheTag } from "next/cache";
 
+import { isLanguage, lineIdsByLanguage } from "@/content/farewell-options";
 import type { Farewell } from "@/content/site";
 import { getDb } from "@/db";
 import { farewell, user } from "@/db/schema";
@@ -66,8 +67,23 @@ export async function getFarewellByLogin(login: string): Promise<FarewellEntry |
   return row ? toEntry(row) : null;
 }
 
-/** Newest cards for the home wall, skipping any whose ids left the catalog. */
-export async function listRecentFarewells(limit = 6): Promise<FarewellEntry[]> {
+/**
+ * Newest cards first (the id breaks ties), optionally only lines of one catalog language. Any other
+ * language returns nothing before reaching the cache or the database. Cards whose ids left the
+ * catalog are skipped, so a page may hold fewer than `limit` cards.
+ */
+export async function listFarewells({
+  language,
+  limit,
+}: {
+  language?: string | null;
+  limit: number;
+}): Promise<FarewellEntry[]> {
+  if (language && !isLanguage(language)) return [];
+  return listFarewellsCached(language ?? null, limit);
+}
+
+async function listFarewellsCached(language: string | null, limit: number) {
   "use cache";
   cacheTag(FAREWELLS_TAG);
 
@@ -75,7 +91,8 @@ export async function listRecentFarewells(limit = 6): Promise<FarewellEntry[]> {
     .select(entryColumns)
     .from(farewell)
     .innerJoin(user, eq(farewell.userId, user.id))
-    .orderBy(desc(farewell.createdAt))
+    .where(language ? inArray(farewell.lineId, lineIdsByLanguage(language)) : undefined)
+    .orderBy(desc(farewell.createdAt), desc(farewell.id))
     .limit(limit);
   return rows.map(toEntry).filter((entry) => entry !== null);
 }

@@ -24,6 +24,7 @@ export const site = {
 
 export const nav = [
   { label: "Home", href: "/" },
+  { label: "Wall", href: "/wall" },
   { label: "Manifesto", href: "/manifesto" },
 ] as const;
 
@@ -166,10 +167,12 @@ export const howItWorks = {
 export const examples: {
   title: string;
   disclaimer: string;
+  seeAll: string;
   viewFarewell: (login: string) => string;
   farewells: Farewell[];
 } = {
   title: "Recent farewells",
+  seeAll: "See all farewells",
   viewFarewell: (login) => `See @${login}'s farewell`,
   disclaimer:
     "Fictional examples. Any resemblance to your own commit history is purely coincidental.",
@@ -275,6 +278,29 @@ export const examples: {
     },
   ],
 };
+
+export const wall = {
+  title: "The farewell wall",
+  intro:
+    "Every last line, newest first. A long goodbye to semicolons typed by hand, one card at a time.",
+  description:
+    "Every farewell to hand-written code, newest first. Browse the last lines developers typed before AI took over the keyboard.",
+  filterLabel: "Filter by language",
+  allLanguages: "All",
+  loadMore: "Load more",
+  loading: "Loading the wall...",
+  empty: {
+    title: "The wall is still empty.",
+    description: "Nobody has retired yet. Be the first to say goodbye to the keyboard.",
+    cta: "Write your farewell",
+  },
+  emptyLanguage: {
+    title: (language: string) => `No ${language} farewells yet.`,
+    description: "Those hands are still typing, apparently.",
+    cta: "Show all languages",
+  },
+  loadFailed: "Could not load the wall. The keyboard is still warm, try again in a moment.",
+} as const;
 
 export const manifestoTeaser = {
   title: "The five stages of the transition",
