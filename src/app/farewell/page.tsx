@@ -10,17 +10,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function FarewellPage() {
+export default function FarewellPage({ searchParams }: PageProps<"/farewell">) {
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-6 py-16">
-      <header className="flex flex-col gap-3">
-        <h1 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">
-          {farewellForm.title}
-        </h1>
-        <p className="max-w-2xl text-muted-foreground">{farewellForm.intro}</p>
-      </header>
       <Suspense fallback={<div aria-hidden="true" className="h-96 rounded-xl bg-muted/50" />}>
-        <FarewellEditor />
+        <FarewellEditor searchParams={searchParams} />
       </Suspense>
     </main>
   );

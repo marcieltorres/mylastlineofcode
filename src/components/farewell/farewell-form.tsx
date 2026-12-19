@@ -17,7 +17,7 @@ import {
 import { farewellForm } from "@/content/site";
 import { saveFarewell, type FarewellActionState } from "@/farewells/actions";
 import type { FarewellField } from "@/farewells/validation";
-import { toFarewellView, type FarewellChoices } from "@/farewells/view";
+import { toDraftView, type FarewellChoices } from "@/farewells/view";
 import { cn } from "@/lib/utils";
 
 type Choices = Record<FarewellField, string>;
@@ -30,7 +30,7 @@ const focusRing =
   "has-focus-visible:border-ring has-focus-visible:ring-3 has-focus-visible:ring-ring/50";
 
 const chipClass = cn(
-  "inline-flex cursor-pointer items-center rounded-lg border px-3 py-1.5 text-sm transition-colors hover:bg-muted has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground",
+  "inline-flex cursor-pointer items-center rounded-lg border px-3 py-1.5 text-sm transition-colors hover:bg-muted has-checked:border-primary has-checked:bg-primary/10 has-checked:font-medium has-checked:text-foreground has-checked:ring-1 has-checked:ring-primary",
   focusRing,
 );
 
@@ -112,7 +112,7 @@ export function FarewellForm({ login, initial, currentYear }: FarewellFormProps)
   const [language, setLanguage] = useState<string | null>(null);
   const years = yearsUntil(currentYear);
   const errors = state.errors ?? {};
-  const preview = choices.year && toFarewellView({ ...choices, year: Number(choices.year) }, login);
+  const preview = toDraftView(choices, login);
 
   function choose(field: FarewellField) {
     return (value: string) => setChoices((current) => ({ ...current, [field]: value }));
@@ -243,13 +243,7 @@ export function FarewellForm({ login, initial, currentYear }: FarewellFormProps)
         <h2 id="farewell-preview" className="font-heading font-bold">
           {farewellForm.preview.title}
         </h2>
-        {preview ? (
-          <FarewellCard farewell={preview} />
-        ) : (
-          <p className="rounded-xl border border-dashed p-6 text-sm text-muted-foreground">
-            {farewellForm.preview.empty}
-          </p>
-        )}
+        <FarewellCard farewell={preview} />
       </section>
     </div>
   );

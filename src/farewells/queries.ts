@@ -10,7 +10,7 @@ import { toFarewellView, type FarewellChoices } from "./view";
 
 export const FAREWELLS_TAG = "farewells";
 
-export type FarewellEntry = { id: string; login: string; farewell: Farewell };
+export type FarewellEntry = { id: string; userId: string; login: string; farewell: Farewell };
 
 const choiceColumns = {
   lineId: farewell.lineId,
@@ -21,11 +21,21 @@ const choiceColumns = {
   reasonId: farewell.reasonId,
 };
 
-const entryColumns = { ...choiceColumns, id: farewell.id, login: user.name };
+const entryColumns = {
+  ...choiceColumns,
+  id: farewell.id,
+  userId: farewell.userId,
+  login: user.name,
+};
 
-function toEntry({ id, login, ...choices }: FarewellChoices & { id: string; login: string }) {
+function toEntry({
+  id,
+  userId,
+  login,
+  ...choices
+}: FarewellChoices & { id: string; userId: string; login: string }) {
   const view = toFarewellView(choices, login);
-  return view && { id, login, farewell: view };
+  return view && { id, userId, login, farewell: view };
 }
 
 /** The signed-in user's choices, to prefill the form. Not cached. */

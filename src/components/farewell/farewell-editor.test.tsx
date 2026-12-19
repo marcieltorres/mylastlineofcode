@@ -1,9 +1,13 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { editors, lines, places, reasons } from "@/content/farewell-options";
 import { farewellForm } from "@/content/site";
 
 import { FarewellEditor } from "./farewell-editor";
+
+const view = (params: Record<string, string> = {}) =>
+  FarewellEditor({ searchParams: Promise.resolve(params) });
 
 const mocks = vi.hoisted(() => ({
   getSession: vi.fn(),
@@ -36,6 +40,9 @@ vi.mock("./farewell-form", () => ({
     </p>
   ),
 }));
+vi.mock("./share-links", () => ({
+  ShareLinks: ({ url }: { url: string }) => <p>share {url}</p>,
+}));
 vi.mock("./remove-farewell-form", () => ({ RemoveFarewellForm: () => <p>remove</p> }));
 
 describe("FarewellEditor", () => {
@@ -54,7 +61,7 @@ describe("FarewellEditor", () => {
 
   it("shows the invitation without sign-in when auth is not configured", async () => {
     vi.stubEnv("BETTER_AUTH_SECRET", "");
-    render(await FarewellEditor());
+    render(await view());
 
     expect(screen.getByRole("heading", { name: farewellForm.signedOut.title })).toBeInTheDocument();
     expect(screen.getByText(farewellForm.signedOut.unavailable)).toBeInTheDocument();
@@ -64,7 +71,7 @@ describe("FarewellEditor", () => {
 
   it("invites signed-out visitors to sign in", async () => {
     mocks.getSession.mockResolvedValue(null);
-    render(await FarewellEditor());
+    render(await view());
 
     expect(screen.getByRole("heading", { name: farewellForm.signedOut.title })).toBeInTheDocument();
     expect(screen.getByText("sign-in github=false devLogin=true")).toBeInTheDocument();
@@ -74,34 +81,69 @@ describe("FarewellEditor", () => {
   it("shows an empty form without remove for a new farewell", async () => {
     mocks.getSession.mockResolvedValue({ user: { id: "user-1", name: "octocat" } });
     mocks.getFarewellByUserId.mockResolvedValue(null);
-    render(await FarewellEditor());
+    render(await view());
 
     expect(mocks.getFarewellByUserId).toHaveBeenCalledWith("user-1");
     expect(screen.getByText(`form octocat empty ${new Date().getFullYear()}`)).toBeInTheDocument();
     expect(screen.queryByText("remove")).not.toBeInTheDocument();
   });
 
-  it("prefills the form and offers remove when a card exists", async () => {
+  describe("with a card", () => {
+    beforeEach(() => {
+      mocks.getSession.mockResolvedValue({ user: { id: "user-1", name: "octocat" } });
+      mocks.getFarewellByUserId.mockResolvedValue({
+        lineId: lines[0]!.id,
+        year: 2023,
+        period: "mid",
+        placeId: places[0]!.id,
+        editorId: editors[0]!.id,
+        reasonId: reasons[0]!.id,
+      });
+    });
+
+    it("redirects to the card page", async () => {
+      await expect(view()).rejects.toMatchObject({
+        digest: expect.stringContaining(";/u/octocat;"),
+      });
+    });
+
+    it("opens the prefilled form in edit mode, with a way back to the card", async () => {
+      render(await view({ edit: "" }));
+
+      expect(
+        screen.getByRole("heading", { level: 1, name: farewellForm.title }),
+      ).toBeInTheDocument();
+      expect(screen.getByText(new RegExp(`^form octocat ${lines[0]!.id}`))).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: farewellForm.own.cancel })).toHaveAttribute(
+        "href",
+        "/u/octocat",
+      );
+      expect(screen.queryByText("remove")).not.toBeInTheDocument();
+    });
+  });
+
+  it("falls back to the prefilled form when the card left the catalog", async () => {
     mocks.getSession.mockResolvedValue({ user: { id: "user-1", name: "octocat" } });
     mocks.getFarewellByUserId.mockResolvedValue({ lineId: "py-except-pass" });
-    render(await FarewellEditor());
+    render(await view());
 
     expect(screen.getByText(/^form octocat py-except-pass/)).toBeInTheDocument();
     expect(screen.getByText("remove")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: farewellForm.own.cancel })).not.toBeInTheDocument();
   });
 
   it("shows a notice instead of a blank form when the card cannot be loaded", async () => {
     const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
     mocks.getSession.mockResolvedValue({ user: { id: "user-1", name: "octocat" } });
     mocks.getFarewellByUserId.mockRejectedValue(new Error("database is down"));
-    render(await FarewellEditor());
+    render(await view());
 
     expect(screen.getByRole("alert")).toHaveTextContent(farewellForm.loadFailed);
     expect(screen.queryByText(/^form/)).not.toBeInTheDocument();
     expect(consoleError).toHaveBeenCalledWith(expect.any(String), "database is down");
 
     mocks.getFarewellByUserId.mockRejectedValue("offline");
-    await FarewellEditor();
+    await view();
     expect(consoleError).toHaveBeenLastCalledWith(expect.any(String), "offline");
     consoleError.mockRestore();
   });
@@ -113,6 +155,6 @@ describe("FarewellEditor", () => {
     mocks.getSession.mockResolvedValue({ user: { id: "user-1", name: "octocat" } });
     mocks.getFarewellByUserId.mockRejectedValue(redirect);
 
-    await expect(FarewellEditor()).rejects.toBe(redirect);
+    await expect(view()).rejects.toBe(redirect);
   });
 });

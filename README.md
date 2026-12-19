@@ -68,7 +68,7 @@ No external accounts are needed to run the project locally. Without `BETTER_AUTH
 
 ### Local sign-in
 
-With `BETTER_AUTH_SECRET` set and the Docker database migrated, click **Sign in as dev user** in the header. It signs you in as a fictional `dev_user`, no GitHub OAuth App needed. Then open `/farewell` to create, edit or remove your card; publishing takes you to its public page at `/u/dev_user`, and it shows up on the home page. This development sign-in only exists with `pnpm dev` (`NODE_ENV=development`), never on Vercel (previews or production), and disappears as soon as GitHub credentials are configured.
+With `BETTER_AUTH_SECRET` set and the Docker database migrated, click **Sign in as dev user** in the header. It signs you in as a fictional `dev_user`, no GitHub OAuth App needed. Then open `/farewell` to create your card; publishing takes you to its public page at `/u/dev_user` (where you can edit or remove it), and it shows up on the home page. This development sign-in only exists with `pnpm dev` (`NODE_ENV=development`), never on Vercel (previews or production), and disappears as soon as GitHub credentials are configured.
 
 To test the real GitHub sign-in locally (optional):
 

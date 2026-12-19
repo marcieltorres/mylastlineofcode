@@ -82,11 +82,29 @@ export const farewellForm = {
   reason: { legend: "Why you retired" },
   preview: {
     title: "Preview",
-    empty: "Your card shows up here as you pick.",
+    placeholders: {
+      language: "???",
+      when: "Sometime",
+      where: "Somewhere",
+      editor: "Still choosing",
+      reason: "Still deciding",
+      line: "// your last line goes here",
+    },
   },
   submit: "Publish my farewell",
   submitting: "Publishing...",
   remove: "Remove my farewell",
+  removeConfirm: {
+    title: "Retire this card for good?",
+    description:
+      "Your farewell leaves the wall and its public page. There is no undo, but you can always write a new one.",
+    confirm: "Yes, remove it",
+    cancel: "Keep it",
+  },
+  own: {
+    edit: "Edit my farewell",
+    cancel: "Keep it as it is",
+  },
   removing: "Removing...",
   signedOut: {
     title: "Sign in to write your farewell",
@@ -101,6 +119,7 @@ export const farewellPage = {
   title: (login: string) => `@${login}'s last line`,
   description: (login: string) =>
     `The last line of code @${login} wrote by hand, before AI took over.`,
+  githubProfile: (login: string) => `@${login} on GitHub`,
   shareTitle: "Share your farewell",
   shareText: (login: string) => `@${login}'s last line of code written by hand. ${site.hashtag}`,
   copyLink: "Copy link",

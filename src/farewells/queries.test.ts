@@ -98,10 +98,11 @@ describe("farewell queries", () => {
 
   describe("getFarewellByLogin", () => {
     it("joins the user by login, prefers the latest card and tags the cache", async () => {
-      mocks.result = [{ ...choices, id: "card-1", login: "octocat" }];
+      mocks.result = [{ ...choices, id: "card-1", userId: "user-1", login: "octocat" }];
 
       expect(await getFarewellByLogin("OctoCat")).toEqual({
         id: "card-1",
+        userId: "user-1",
         login: "octocat",
         farewell: expect.objectContaining({ handle: "@octocat", when: "Late 2024" }),
       });
@@ -109,7 +110,14 @@ describe("farewell queries", () => {
       expect(calls()).toEqual([
         [
           "select",
-          [expect.objectContaining({ lineId: farewell.lineId, id: farewell.id, login: user.name })],
+          [
+            expect.objectContaining({
+              lineId: farewell.lineId,
+              id: farewell.id,
+              userId: farewell.userId,
+              login: user.name,
+            }),
+          ],
         ],
         ["from", [farewell]],
         ["innerJoin", [user, { eq: [farewell.userId, user.id] }]],
@@ -133,7 +141,9 @@ describe("farewell queries", () => {
     it("returns null without a card or when its ids left the catalog", async () => {
       expect(await getFarewellByLogin("octocat")).toBeNull();
 
-      mocks.result = [{ ...choices, lineId: "retired-id", id: "card-1", login: "octocat" }];
+      mocks.result = [
+        { ...choices, lineId: "retired-id", id: "card-1", userId: "user-1", login: "octocat" },
+      ];
       expect(await getFarewellByLogin("octocat")).toBeNull();
     });
   });
@@ -141,9 +151,9 @@ describe("farewell queries", () => {
   describe("listRecentFarewells", () => {
     it("lists the newest cards, skipping retired ids, and tags the cache", async () => {
       mocks.result = [
-        { ...choices, id: "card-1", login: "first" },
-        { ...choices, placeId: "retired-id", id: "card-2", login: "broken" },
-        { ...choices, id: "card-3", login: "second" },
+        { ...choices, id: "card-1", userId: "u-card-1", login: "first" },
+        { ...choices, placeId: "retired-id", id: "card-2", userId: "u-card-2", login: "broken" },
+        { ...choices, id: "card-3", userId: "u-card-3", login: "second" },
       ];
 
       const entries = await listRecentFarewells();

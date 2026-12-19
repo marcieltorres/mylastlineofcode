@@ -8,11 +8,14 @@ import FarewellPage, { metadata } from "./page";
 vi.mock("@/components/farewell/farewell-editor", () => ({ FarewellEditor: () => <p>editor</p> }));
 
 describe("FarewellPage", () => {
-  it("renders the title and the editor", () => {
-    render(<FarewellPage />);
+  it("renders the editor", () => {
+    render(<FarewellPage searchParams={Promise.resolve({})} params={Promise.resolve({})} />);
 
-    expect(screen.getByRole("heading", { level: 1, name: farewellForm.title })).toBeInTheDocument();
     expect(screen.getByText("editor")).toBeInTheDocument();
+  });
+
+  it("uses the form copy as metadata", () => {
+    expect(metadata.title).toBe(farewellForm.title);
   });
 
   it("is not indexed", () => {

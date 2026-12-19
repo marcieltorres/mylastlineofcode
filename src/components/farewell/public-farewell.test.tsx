@@ -15,6 +15,9 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@/farewells/queries", () => ({ getFarewellByLogin: mocks.getFarewellByLogin }));
 vi.mock("next/navigation", () => ({ notFound: mocks.notFound }));
 vi.mock("next/server", () => ({ connection: vi.fn(async () => {}) }));
+vi.mock("./card-actions", () => ({
+  CardActions: ({ ownerId }: { ownerId: string }) => <p>card actions {ownerId}</p>,
+}));
 vi.mock("./share-links", () => ({
   ShareLinks: ({ url, text }: { url: string; text: string }) => (
     <p>
@@ -46,7 +49,12 @@ describe("PublicFarewell", () => {
 
   it("renders the card with absolute share links", async () => {
     const farewell = { ...examples.farewells[0], handle: "@octocat" };
-    mocks.getFarewellByLogin.mockResolvedValue({ id: "card-1", login: "octocat", farewell });
+    mocks.getFarewellByLogin.mockResolvedValue({
+      id: "card-1",
+      userId: "user-1",
+      login: "octocat",
+      farewell,
+    });
     render(await PublicFarewell({ params: params("octocat") }));
 
     expect(
@@ -56,9 +64,9 @@ describe("PublicFarewell", () => {
     expect(
       screen.getByText(`share ${site.url}/u/octocat | ${farewellPage.shareText("octocat")}`),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: farewellPage.writeYours })).toHaveAttribute(
-      "href",
-      "/farewell",
-    );
+    expect(screen.getByText("card actions user-1")).toBeInTheDocument();
+    const profile = screen.getByRole("link", { name: farewellPage.githubProfile("octocat") });
+    expect(profile).toHaveAttribute("href", "https://github.com/octocat");
+    expect(profile).toHaveAttribute("target", "_blank");
   });
 });

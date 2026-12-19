@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import { findLine } from "@/content/farewell-options";
+import { farewellForm } from "@/content/site";
 
-import { toFarewellView, type FarewellChoices } from "./view";
+import { toDraftView, toFarewellView, type FarewellChoices } from "./view";
 
 const choices: FarewellChoices = {
   lineId: "py-except-pass",
@@ -36,4 +37,37 @@ describe("toFarewellView", () => {
       expect(toFarewellView({ ...choices, [field]: "retired-id" }, "octocat")).toBeNull();
     },
   );
+});
+
+describe("toDraftView", () => {
+  const empty = { lineId: "", year: "", period: "", placeId: "", editorId: "", reasonId: "" };
+  const placeholder = farewellForm.preview.placeholders;
+
+  it("uses placeholders for everything not picked yet", () => {
+    expect(toDraftView(empty, "octocat")).toEqual({
+      handle: "@octocat",
+      language: placeholder.language,
+      when: placeholder.when,
+      where: placeholder.where,
+      editor: placeholder.editor,
+      line: [{ kind: "comment", text: placeholder.line }],
+      reason: placeholder.reason,
+    });
+  });
+
+  it("shows each pick as soon as it is made", () => {
+    expect(toDraftView({ ...empty, lineId: "py-except-pass" }, "octocat")).toMatchObject({
+      language: "Python",
+      line: findLine("py-except-pass")!.segments,
+      when: placeholder.when,
+    });
+    expect(toDraftView({ ...empty, year: "2023" }, "octocat").when).toBe("2023");
+    expect(toDraftView({ ...empty, period: "mid" }, "octocat").when).toBe("Mid");
+  });
+
+  it("matches the final card once everything is picked", () => {
+    expect(toDraftView({ ...choices, year: "2023" }, "octocat")).toEqual(
+      toFarewellView(choices, "octocat"),
+    );
+  });
 });

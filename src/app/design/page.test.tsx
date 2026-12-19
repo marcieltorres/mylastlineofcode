@@ -15,6 +15,7 @@ describe("DesignPage", () => {
       "Badges",
       "Avatar",
       "Dropdown menu",
+      "Alert dialog",
       "Card",
     ]) {
       expect(screen.getByRole("heading", { level: 2, name: section })).toBeInTheDocument();
@@ -55,5 +56,17 @@ describe("DesignPage", () => {
     expect(
       screen.getByText("@regex_reluctant", { selector: "[data-slot=dropdown-menu-label]" }),
     ).toBeInTheDocument();
+  });
+
+  it("opens the example alert dialog", async () => {
+    render(<DesignPage />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Retire the line" }));
+
+    expect(
+      await screen.findByRole("alertdialog", { name: "Retire this line for good?" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Retire it" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Keep it" }));
   });
 });

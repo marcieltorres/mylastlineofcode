@@ -44,12 +44,27 @@ describe("FarewellForm", () => {
     vi.clearAllMocks();
   });
 
-  it("shows the notices and an empty preview until every choice is made", () => {
+  it("shows the notices and a placeholder preview before any choice", () => {
     render(<FarewellForm login="octocat" initial={null} currentYear={2026} />);
 
     expect(screen.getByText(farewellForm.comingSoon)).toBeInTheDocument();
     expect(screen.getByText(farewellForm.disclaimer)).toBeInTheDocument();
-    expect(within(preview()).getByText(farewellForm.preview.empty)).toBeInTheDocument();
+    const card = preview();
+    expect(within(card).getByText("@octocat")).toBeInTheDocument();
+    expect(within(card).getByText(farewellForm.preview.placeholders.line)).toBeInTheDocument();
+  });
+
+  it("shows the line in the preview before the other choices", () => {
+    render(<FarewellForm login="octocat" initial={null} currentYear={2026} />);
+
+    fireEvent.click(screen.getByRole("radio", { name: (name) => name.endsWith(lineText(line)) }));
+
+    const card = preview();
+    expect(within(card).getByText(line.language)).toBeInTheDocument();
+    expect(
+      within(card).queryByText(farewellForm.preview.placeholders.line),
+    ).not.toBeInTheDocument();
+    expect(within(card).getByText(farewellForm.preview.placeholders.reason)).toBeInTheDocument();
   });
 
   it("updates the live preview as the user picks", () => {
