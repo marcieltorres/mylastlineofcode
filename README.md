@@ -59,14 +59,6 @@ The app is deployed to [Vercel](https://vercel.com/) by GitHub Actions, never by
 | [pull_request.yml](.github/workflows/pull_request.yml) | pull request from this repository | preview deploy, URL commented on the PR |
 | [deploy.yml](.github/workflows/deploy.yml)             | push to `main`                    | production deploy                       |
 
-Required secrets, set in the `preview` and `production` GitHub environments (`production` only accepts deploys from `main`):
-
-| Secret              | Description                                             |
-| ------------------- | ------------------------------------------------------- |
-| `VERCEL_TOKEN`      | Vercel access token                                     |
-| `VERCEL_ORG_ID`     | `orgId` from `.vercel/project.json` (`vercel link`)     |
-| `VERCEL_PROJECT_ID` | `projectId` from `.vercel/project.json` (`vercel link`) |
-
 ## Contributing
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): manifesto and coding style
