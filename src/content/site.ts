@@ -27,6 +27,15 @@ export const nav = [
   { label: "Manifesto", href: "/manifesto" },
 ] as const;
 
+export const auth = {
+  signIn: "Sign in with GitHub",
+  signInDev: "Sign in as dev user",
+  signOut: "Sign out",
+  menuLabel: "Account menu",
+  signInError: "Sign-in failed. The keyboard is still warm, try again.",
+  signOutError: "Sign-out failed. Your session refuses to retire, try again.",
+} as const;
+
 export type TokenKind = "keyword" | "string" | "function" | "number" | "comment" | "plain";
 
 export type CodeSegment = { kind: TokenKind; text: string };

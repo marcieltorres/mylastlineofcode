@@ -12,6 +12,7 @@ const env: AuthEnv = {
   baseURL: "http://localhost:3000",
   github: { clientId: "client-id", clientSecret: "client-secret" },
   oauthProxySecret: undefined,
+  devLogin: false,
 };
 
 describe("createAuthOptions", () => {
@@ -30,6 +31,14 @@ describe("createAuthOptions", () => {
     expect(plugins[0]).toMatchObject({
       options: { productionURL: "https://mylastlineofcode.vercel.app", secret: "proxy" },
     });
+  });
+
+  it("adds the dev login before nextCookies when enabled", async () => {
+    const { createAuthOptions } = await import("./server");
+
+    const plugins = createAuthOptions({ ...env, github: undefined, devLogin: true }).plugins;
+
+    expect(plugins.map((plugin) => plugin.id)).toEqual(["dev-login", "next-cookies"]);
   });
 
   it("trusts only localhost, production and our preview deployments", async () => {
@@ -83,6 +92,46 @@ describe("getAuth", () => {
     const { getAuth } = await import("./server");
 
     expect(() => getAuth()).toThrow("BETTER_AUTH_SECRET is not set");
+  });
+
+  const githubVars = { GITHUB_CLIENT_ID: "client-id", GITHUB_CLIENT_SECRET: "client-secret" };
+
+  // Vercel requires GitHub credentials, so the Vercel rows check the wiring end to end;
+  // VERCEL_ENV alone is isolated in `env.test.ts` and `dev-login.test.ts`.
+  it.each([
+    ["Vercel preview (wiring)", { VERCEL_ENV: "preview", NODE_ENV: "production", ...githubVars }],
+    [
+      "Vercel production (wiring)",
+      { VERCEL_ENV: "production", NODE_ENV: "production", ...githubVars },
+    ],
+    ["only NODE_ENV=production", { NODE_ENV: "production" }],
+    ["only GitHub configured", { NODE_ENV: "development", ...githubVars }],
+  ])(
+    "does not register the dev login with %s (mandatory)",
+    async (_, vars: Record<string, string>) => {
+      for (const [key, value] of Object.entries(vars)) vi.stubEnv(key, value);
+      const { getAuth } = await import("./server");
+
+      expect(getAuth().options.plugins.map((plugin) => plugin.id)).not.toContain("dev-login");
+      const response = await getAuth().handler(
+        new Request("http://localhost:3000/api/auth/dev/sign-in", {
+          method: "POST",
+          headers: { origin: "http://localhost:3000", "content-type": "application/json" },
+          body: "{}",
+        }),
+      );
+      expect(response.status).toBe(404);
+    },
+  );
+
+  it("registers the dev login in local development without GitHub", async () => {
+    vi.stubEnv("NODE_ENV", "development");
+    const { getAuth } = await import("./server");
+
+    expect(getAuth().options.plugins.map((plugin) => plugin.id)).toEqual([
+      "dev-login",
+      "next-cookies",
+    ]);
   });
 
   it("reads the session from the request headers", async () => {

@@ -8,6 +8,7 @@ import { site } from "@/content/site";
 import { getDb } from "@/db";
 import * as schema from "@/db/schema";
 
+import { devLogin } from "./dev-login";
 import { getAuthEnv, type AuthEnv } from "./env";
 
 export const trustedOrigins = [
@@ -28,6 +29,7 @@ export function createAuthOptions(env: AuthEnv) {
       ...(env.oauthProxySecret
         ? [oAuthProxy({ productionURL: site.url, secret: env.oauthProxySecret })]
         : []),
+      ...(env.devLogin ? [devLogin()] : []),
       nextCookies(),
     ],
   } satisfies BetterAuthOptions;

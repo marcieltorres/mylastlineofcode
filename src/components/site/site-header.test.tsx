@@ -1,9 +1,14 @@
 import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { links } from "@/content/site";
 
 import { SiteHeader } from "./site-header";
+
+vi.mock("./user-slot", () => ({
+  UserSlot: () => <p>user slot</p>,
+  UserSlotFallback: () => null,
+}));
 
 describe("SiteHeader", () => {
   it("renders the main navigation", () => {
@@ -21,5 +26,11 @@ describe("SiteHeader", () => {
     expect(github).toHaveAttribute("href", links.repo);
     expect(github).toHaveAttribute("target", "_blank");
     expect(github).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
+  it("renders the user slot", () => {
+    render(<SiteHeader />);
+
+    expect(screen.getByText("user slot")).toBeInTheDocument();
   });
 });

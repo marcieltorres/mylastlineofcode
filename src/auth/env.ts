@@ -5,7 +5,32 @@ export type AuthEnv = {
   baseURL: string | undefined;
   github: { clientId: string; clientSecret: string } | undefined;
   oauthProxySecret: string | undefined;
+  devLogin: boolean;
 };
+
+/** True when the auth secret exists, so the UI can hide sign-in instead of breaking the site. */
+export function isAuthConfigured(env: Env = process.env): boolean {
+  return Boolean(env.BETTER_AUTH_SECRET);
+}
+
+/** True when both GitHub OAuth credentials are set (the GitHub provider is registered). */
+export function isGitHubConfigured(env: Env = process.env): boolean {
+  return Boolean(env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET);
+}
+
+/**
+ * The development sign-in creates a session without any credential, so it is enabled only when
+ * all three hold: `NODE_ENV=development`, not on Vercel (no `VERCEL_ENV`) and GitHub not configured.
+ * Changing this rule requires updating the mandatory tests in `env.test.ts` and `server.test.ts`.
+ */
+export function isDevLoginEnabled(env: Env = process.env): boolean {
+  return (
+    env.NODE_ENV === "development" &&
+    !env.VERCEL_ENV &&
+    !env.GITHUB_CLIENT_ID &&
+    !env.GITHUB_CLIENT_SECRET
+  );
+}
 
 /**
  * Reads and validates the auth configuration, failing loudly when something required is missing.
@@ -39,5 +64,6 @@ export function getAuthEnv(env: Env = process.env): AuthEnv {
     baseURL: env.BETTER_AUTH_URL || (env.VERCEL_URL ? `https://${env.VERCEL_URL}` : undefined),
     github,
     oauthProxySecret: env.OAUTH_PROXY_SECRET || undefined,
+    devLogin: isDevLoginEnabled(env),
   };
 }

@@ -68,6 +68,8 @@ CI (`.github/workflows/ci.yml`, reused by the other workflows) runs lint, format
   2. Run `DATABASE_URL=postgres://postgres:postgres@localhost:5432/mylastlineofcode pnpm dlx auth@<better-auth version> generate --config auth.cli.tmp.ts --output src/db/auth-schema.ts --yes`, then `pnpm format`.
   3. Delete `auth.cli.tmp.ts`, then run `pnpm db:generate --name <change>` and review the SQL.
 - Previews sign in through production's GitHub OAuth App via the `oAuthProxy` plugin. `OAUTH_PROXY_SECRET` exists only in the Production and Preview environments on Vercel, never locally or in GitHub secrets.
+- The UI reads the session on the server (`UserSlot` in the header, inside `<Suspense>`); the browser `authClient` (`src/auth/client.ts`) is only for actions (sign in, sign out), followed by `router.refresh()`.
+- Development sign-in (`src/auth/dev-login.ts`, `POST /api/auth/dev/sign-in`) creates a session for a fixed fictional user without any credential. It must never be enabled outside `NODE_ENV=development` without `VERCEL_ENV` and without GitHub credentials (`isDevLoginEnabled` in `src/auth/env.ts`). The plugin is registered only then, and the handler checks again (and also requires a localhost request). It writes a `dev_user` to whatever `DATABASE_URL` points at, so use the local Docker database with it, not the Neon `preview` branch. Any change to this rule requires updating the mandatory tests in `env.test.ts`, `dev-login.test.ts` and `server.test.ts`.
 
 ## Coding Standards
 
